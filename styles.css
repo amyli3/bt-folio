@@ -951,6 +951,7 @@ details.study-callout[open] > summary::before {
 
 @media (max-width: 900px) {
   .study-image-wide {
+    width: auto;
     margin-left: -24px;
     margin-right: -24px;
   }
@@ -1287,6 +1288,11 @@ details.study-callout[open] > summary::before {
 .q2i-table td:nth-child(n+3),
 .q2i-table th:nth-child(n+3) {
   text-align: right;
+}
+
+.q2i-table.text-table td,
+.q2i-table.text-table th {
+  text-align: left;
 }
 
 @media (max-width: 640px) {
