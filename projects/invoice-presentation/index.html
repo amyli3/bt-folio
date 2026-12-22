@@ -11,6 +11,7 @@
     <nav class="top-nav">
       <a href="../../" class="back-link">← Back to work</a>
       <div class="section-links">
+        <a href="#goals">Goals</a>
         <a href="#problem">Problem</a>
         <a href="#evidence">Evidence</a>
         <a href="#solutions">Solutions</a>
@@ -52,6 +53,24 @@
           </div>
         </dl>
       </header>
+
+      <section id="goals" class="study-section">
+        <h2>Goals we're tracking against</h2>
+        <p>This work sits under the team north star, with invoicing as one of the four legs. We picked outcome measures, not output ones: an invoice created is not an invoice the client reads.</p>
+        <div class="q2i-table-wrap">
+          <table class="q2i-table text-table">
+            <thead>
+              <tr><th>Goal</th><th>How it's measured</th><th>Where it stands</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>10,000 builders running their core financials in Buildertrend (team north star, Q4 2026)</td><td>Builders using Estimate, Bills, the Job Costing Budget and invoicing habitually, all four at once</td><td>Invoicing is the leg builders most often run outside Buildertrend. Presentation is one of the reasons.</td></tr>
+              <tr><td>Clients actually read the invoice</td><td>Share of released invoices a client opens</td><td>Baseline 39.7%. 50 builders with 3 or more released invoices have never had one opened.</td></tr>
+              <tr><td>Builders stop hiding everything</td><td>Share of builders who hide line items on every invoice</td><td>Baseline 29% (2,941 of 10,140). Hidden invoices are opened less, 34.1% against 42.9%.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="study-footnote">Only the first setting shipped before the pause, so neither measure has moved yet. They are the gates I set for the rest of the work.</p>
+      </section>
 
       <section id="problem" class="study-section">
         <h2>Why this matters</h2>
@@ -352,8 +371,11 @@
           <img src="./images/concept-detail-steps.jpg" alt="Three-step concept: group the invoice by source, choose how much detail each group shows, and the client portal result with vendor and bill number on materials and labor as one line" loading="lazy" />
           <figcaption class="study-caption">Concept: every line keeps its vendor, bill and notes, and the builder picks how much the client sees per group. Click to zoom in.</figcaption>
         </figure>
+        <div class="study-iframe-wrap study-iframe-wrap--inline">
+          <iframe src="https://bt-invoice.vercel.app/#client-preview-modal" title="Invoice customize prototype" loading="lazy"></iframe>
+        </div>
         <p class="study-footnote">
-          Try the prototype: <a href="https://bt-invoice.vercel.app/#client-preview-modal" target="_blank" rel="noopener">bt-invoice.vercel.app ↗</a>
+          Open the prototype in a new tab: <a href="https://bt-invoice.vercel.app/#client-preview-modal" target="_blank" rel="noopener">bt-invoice.vercel.app ↗</a>
         </p>
       </section>
 
@@ -571,5 +593,13 @@
         window.addEventListener('resize', function () { if (!v.hidden) doFit(); });
       })();
         </script>
+    <script>
+      document.querySelectorAll('.study-iframe-wrap').forEach(function (wrap) {
+        var f = wrap.querySelector('iframe'); if (!f) return;
+        function size() { f.style.transform = 'scale(' + (wrap.clientWidth / 1440) + ')'; }
+        size();
+        if (window.ResizeObserver) new ResizeObserver(size).observe(wrap); else window.addEventListener('resize', size);
+      });
+    </script>
   </body>
 </html>

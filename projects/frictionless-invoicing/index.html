@@ -1193,5 +1193,13 @@
       <p>Designed by Amy Li · Buildertrend, 2025</p>
       <p><a href="../../">← Back to all work</a></p>
     </footer>
+    <script>
+      document.querySelectorAll('.study-iframe-wrap').forEach(function (wrap) {
+        var f = wrap.querySelector('iframe'); if (!f) return;
+        function size() { f.style.transform = 'scale(' + (wrap.clientWidth / 1440) + ')'; }
+        size();
+        if (window.ResizeObserver) new ResizeObserver(size).observe(wrap); else window.addEventListener('resize', size);
+      });
+    </script>
   </body>
 </html>

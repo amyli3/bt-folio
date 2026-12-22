@@ -11,6 +11,7 @@
     <nav class="top-nav">
       <a href="../../" class="back-link">← Back to work</a>
       <div class="section-links">
+        <a href="#goals">Goals</a>
         <a href="#problem">Problem</a>
         <a href="#approach">Approach</a>
         <a href="#problems">Statements</a>
@@ -58,6 +59,22 @@
           </div>
         </dl>
       </header>
+
+      <section id="goals" class="study-section">
+        <h2>Goals we're tracking against</h2>
+        <p>Selections invoicing rolled up into the same goal as progress invoicing.</p>
+        <div class="q2i-table-wrap">
+          <table class="q2i-table text-table">
+            <thead>
+              <tr><th>Goal</th><th>How it's measured</th><th>Where it stands</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Client financials stop being an adoption blocker (Q2 2026)</td><td>15 cost-plus builders agree client financials no longer block adoption</td><td>15 builders in Q2 discovery agreed. Three related pain points kept coming up, covered below.</td></tr>
+              <tr><td>Bill selections, not allowances</td><td>Selections billed through the wizard instead of by hand</td><td>The wizard was on for about 19,000 builders and every new account by late August.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <section id="problem" class="study-section">
         <h2>Why this matters</h2>
@@ -1004,5 +1021,13 @@
         window.addEventListener('resize', function () { if (!v.hidden) doFit(); });
       })();
         </script>
+    <script>
+      document.querySelectorAll('.study-iframe-wrap').forEach(function (wrap) {
+        var f = wrap.querySelector('iframe'); if (!f) return;
+        function size() { f.style.transform = 'scale(' + (wrap.clientWidth / 1440) + ')'; }
+        size();
+        if (window.ResizeObserver) new ResizeObserver(size).observe(wrap); else window.addEventListener('resize', size);
+      });
+    </script>
   </body>
 </html>

@@ -819,8 +819,8 @@ details.study-callout[open] > summary::before {
 
 @media (max-width: 900px) {
   .study-iframe-wrap {
-    margin-left: -24px;
-    margin-right: -24px;
+    margin-left: -20px;
+    margin-right: -20px;
     border-radius: 0;
     border-left: 0;
     border-right: 0;
@@ -952,8 +952,8 @@ details.study-callout[open] > summary::before {
 @media (max-width: 900px) {
   .study-image-wide {
     width: auto;
-    margin-left: -24px;
-    margin-right: -24px;
+    margin-left: -20px;
+    margin-right: -20px;
   }
   .study-image-wide img {
     border-radius: 0;
@@ -1304,3 +1304,33 @@ details.study-callout[open] > summary::before {
     padding: 8px;
   }
 }
+
+/* Prototype embeds render at a desktop size, then scale to fit the frame */
+.study-iframe-wrap,
+.study-iframe-wrap--inline,
+.study-iframe-wrap--expanded {
+  aspect-ratio: 1440 / 900;
+  height: auto;
+}
+.study-iframe-wrap iframe,
+.study-iframe-wrap--inline iframe,
+.study-iframe-wrap--expanded iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1440px;
+  height: 900px;
+  transform-origin: 0 0;
+}
+@media (max-width: 900px) {
+  .study-iframe-wrap iframe { height: 900px; }
+}
+
+/* Figures sit flush with the text column */
+figure.study-image:not(.study-image-wide),
+.study-image-pair figure {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.q2i-table.text-table td { vertical-align: top; }
