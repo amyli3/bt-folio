@@ -3,143 +3,197 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Budget AI Assistant · Amy Li</title>
-    <meta name="description" content="Draft case study: discovery for an AI assistant on Buildertrend's Job Costing Budget. Workshop, builder evidence, a JTBD eval sheet and a working prototype." />
+    <title>Budget Assistant · Amy Li</title>
+    <meta name="description" content="Case study: designing Buildertrend's first AI agent, a budget assistant that answers builders' money questions on the Job Costing Budget. Discovery, evals, interaction design, a shared pattern across agents, and beta testing with builders." />
     <link rel="stylesheet" href="../../styles.css" />
   </head>
   <body class="case-study-page">
     <nav class="top-nav">
       <a href="../../" class="back-link">← Back to work</a>
       <div class="section-links">
-        <a href="#brief">Brief</a>
-        <a href="#market">Market</a>
-        <a href="#workshop">Workshop</a>
-        <a href="#evidence">Evidence</a>
-        <a href="#eval">Eval</a>
-        <a href="#prototype">Prototype</a>
+        <a href="#context">Context</a>
+        <a href="#process">Process</a>
+        <a href="#discovery">Discovery</a>
+        <a href="#evals">Evals</a>
+        <a href="#page">Design</a>
+        <a href="#agency">Agency</a>
+        <a href="#pattern">Pattern</a>
+        <a href="#testing">Testing</a>
+        <a href="#builders">Builders</a>
         <a href="#next">Next</a>
       </div>
     </nav>
 
     <article class="study">
       <header class="study-hero">
-        <div class="study-eyebrow">Buildertrend · Q4 2026 · Draft</div>
-        <h1>Budget AI Assistant</h1>
+        <div class="study-eyebrow">Buildertrend · Q4 2026 · In beta</div>
+        <h1>Budget Assistant</h1>
         <p class="study-lede">
-          Engineering built a working AI assistant for the Job Costing
-          Budget in about two days. Nobody had asked a builder whether
-          they wanted it, or what it should answer. This is the
-          discovery I ran to catch up: a workshop to map the jobs,
-          two passes through builder feedback, a call-transcript read
-          on what "over budget" even means, an eval sheet that turns
-          every job into pass and fail cases, and a prototype to put
-          in front of builders.
+          The budget assistant is Buildertrend's first AI agent: a chat on
+          the Job Costing Budget that answers a builder's money questions
+          from their own numbers. Nobody on my team had designed or built
+          an agent before, me included. This is how we worked out what it
+          should answer, how we'd know an answer was right, how a chat
+          should behave next to a grid builders already know, how much it
+          should do on its own, and how it fits with the other agents being
+          built at the same time.
         </p>
         <dl class="study-meta">
           <div>
             <dt>Role</dt>
-            <dd>Design, research, workshop facilitation</dd>
+            <dd>Product design lead: research, evals, interaction design, workshop facilitation</dd>
           </div>
           <div>
             <dt>Team</dt>
             <dd class="team-list">
               <span>Amy Li (Design)</span>
-              <span>Jake Kozonis (PM)</span>
-              <span>Team engineering</span>
-              <span>Budget SMEs (Top Gun)</span>
+              <span>Jake Kozonis (PM, shared across teams)</span>
+              <span>Engineering team</span>
+              <span>Budget team SMEs</span>
+              <span>Estimating and AP agent designers</span>
             </dd>
           </div>
           <div>
+            <dt>Timeline</dt>
+            <dd>November to December 2026</dd>
+          </div>
+          <div>
             <dt>Status</dt>
-            <dd>Draft · Discovery in progress, Nov 2026</dd>
+            <dd>In beta with builders, read only</dd>
           </div>
           <div>
-            <dt>Prototype</dt>
-            <dd><a href="https://bt-invoice.vercel.app/?page=job-costing-budget" target="_blank" rel="noopener">Budget AI assistant ↗</a></dd>
+            <dt>Try it</dt>
+            <dd><a href="https://bt-invoice.vercel.app/?page=job-costing-budget" target="_blank" rel="noopener">Interactive prototype ↗</a></dd>
           </div>
           <div>
-            <dt>Eval sheet</dt>
-            <dd><a href="./eval.html">Full JTBD eval →</a></dd>
+            <dt>Working docs</dt>
+            <dd><a href="./eval.html">Eval sheet →</a><br /><a href="./guide.html">Voice and behavior guide →</a></dd>
           </div>
         </dl>
       </header>
 
+      <div class="study-image proto-shot">
+        <img src="./images/proto-answer.jpg" alt="Job Costing Budget with the budget assistant open beside it, answering why 3100 Framing is $3,200 over budget with the figures, why it went over, and suggested next steps" />
+        <p class="study-caption">The assistant answers beside the budget. It leads with the answer, shows the figures it used, explains why, and ends with what the builder can do next.</p>
+      </div>
+
       <section class="study-section">
         <div class="q2i-metric-row">
           <div class="q2i-metric-card">
-            <div class="q2i-metric-value">45</div>
-            <div class="q2i-metric-label">Jobs to be done mapped in the workshop, across fixed price and open book</div>
-          </div>
-          <div class="q2i-metric-card">
             <div class="q2i-metric-value">4,418</div>
-            <div class="q2i-metric-label">Builder feedback documents read against those jobs</div>
-          </div>
-          <div class="q2i-metric-card">
-            <div class="q2i-metric-value">110</div>
-            <div class="q2i-metric-label">Sales and support calls hand-coded for what "over budget" means</div>
+            <div class="q2i-metric-label">Builder feedback documents read to decide what it should answer</div>
           </div>
           <div class="q2i-metric-card">
             <div class="q2i-metric-value">91</div>
-            <div class="q2i-metric-label">Pass and fail scenarios in the first-release eval tier</div>
+            <div class="q2i-metric-label">Pass and fail scenarios in the first eval tier, 29 of them guardrails</div>
+          </div>
+          <div class="q2i-metric-card">
+            <div class="q2i-metric-value">8</div>
+            <div class="q2i-metric-label">Beta sessions with 12 people, each on their own budget data</div>
+          </div>
+          <div class="q2i-metric-card">
+            <div class="q2i-metric-value">128</div>
+            <div class="q2i-metric-label">Real builder questions logged, themed and replayed as test cases</div>
           </div>
         </div>
         <div class="study-callout decision">
           <h4>The short version</h4>
           <ul class="study-list">
-            <li>Builders ask for the information behind most of these jobs. They mostly ask for it as a column, report or drill-down, not as an AI.</li>
-            <li>What the team voted for and what builders asked for don't line up well. Some low-vote jobs have the most builder evidence.</li>
-            <li>The biggest risk is trust. The assistant answers from the same numbers builders already doubt, so every answer has to show its math.</li>
-            <li>"Over budget" means at least three different things to builders. The engineering eval suite was testing a different one than the one builders use most.</li>
+            <li><strong>Evals were the spec.</strong> With no full-time PM, the doc I wrote of jobs, builder questions and pass and fail answers became what engineering built and tested against.</li>
+            <li><strong>Guardrails outnumber answers.</strong> Of 53 must-have scenarios, 29 were about what the agent must never do: invent a number, edit data, or answer about the wrong job.</li>
+            <li><strong>The page stays the source of truth.</strong> The assistant points at rows and opens records beside the chat instead of repeating the grid, and it never changes the builder's view without asking.</li>
+            <li><strong>It explains before it acts.</strong> This release only reads and guides. The next one suggests a change and waits for a yes. Nobody we tested with wanted it acting on its own.</li>
+            <li><strong>Builders used it to audit themselves.</strong> 7 of 8 testers went looking for their own data entry mistakes, and it found real ones.</li>
           </ul>
         </div>
       </section>
 
-      <section id="brief" class="study-section">
-        <h2>Brief</h2>
+      <section id="context" class="study-section">
+        <h2>Context</h2>
         <p>
-          My team owns the Q4 2026 Financial Management goal of
-          getting 10,000 builders using Estimate, Bills, the Job Costing
-          Budget and Invoicing together, habitually. Our objective for
-          the quarter was to make budget insights available at scale,
-          to people and to AI agents, without the page slowing down.
+          The Job Costing Budget is where builders see what a job was
+          supposed to cost, what's committed, what's been spent and where
+          it's projected to land. It's dense: a grid of cost codes by a
+          dozen money columns. Builders check it daily or weekly, and many
+          of them export it to a spreadsheet or to ChatGPT to make sense of
+          it.
         </p>
         <p>
-          The assistant came out of that performance work. Once the
-          budget data was cached, an engineer wired a read-only chat to
-          the budget endpoints and had it answering questions within
-          two days. The project brief that followed set ambitious
-          targets: every builder who uses the budget asks it something,
-          and answers rate as accurate 90% of the time. It left the
-          experiment plan blank.
+          My team owns the Q4 2026 Financial Management goal of getting
+          10,000 builders using Estimate, Bills, the Job Costing Budget and
+          Invoicing together, habitually. While making budget data fast
+          enough to read at scale, an engineer wired a read-only chat to
+          the budget endpoints and had it answering questions within two
+          days. That prototype became the assistant, and it became our
+          first agent.
         </p>
         <p>
-          The discovery goal, as our PM put it: survey builders,
-          understand whether this is something they want, and what they
-          would want it to do. My read was that we had skipped a step.
-          We had a working agent and no evidence about which questions
-          it should be good at, or how a builder would know an answer
-          was right.
+          A working agent with no evidence behind it raised four questions
+          I had to answer before it could go in front of builders:
         </p>
-        <div class="study-callout">
-          <h4>What I set out to produce</h4>
-          <ul class="study-list">
-            <li><strong>A shared map of jobs</strong> for fixed price and open book builders, with the prompts they'd type and what the agent can and can't do for each.</li>
-            <li><strong>Evidence from builders</strong>, not just votes from the team, behind each job.</li>
-            <li><strong>Pass and fail criteria</strong> engineering could test against before release.</li>
-            <li><strong>A prototype</strong> we could put in front of builders within a month.</li>
-          </ul>
+        <ol class="study-list numbered">
+          <li><strong>What should it answer, and how do we know it's right?</strong> An answer about money that's slightly wrong is worse than no answer.</li>
+          <li><strong>How does a chat behave next to a grid?</strong> The budget already shows every number. The assistant has to point into it, not compete with it.</li>
+          <li><strong>What does the agent do, and what does the builder do?</strong> Builders see the budget as their financial hub and will ask it to fix things.</li>
+          <li><strong>How do three agents feel like one?</strong> Estimating, Budget and AP agents were being built at once, and will eventually merge into one assistant.</li>
+        </ol>
+        <p>
+          Our PM is split across several teams, so I wrote most of what
+          engineering built from: the jobs, the questions, the expected
+          answers and the copy rules. That's why so much of this case study
+          is documents and decisions, not just screens.
+        </p>
+      </section>
+
+      <section id="process" class="study-section">
+        <h2>Process</h2>
+        <ol class="timeline">
+          <li><span class="tl-when">Nov</span><strong>Early concept.</strong> Four ways AI could show up on the budget, each with the assumption it rests on.</li>
+          <li><span class="tl-when">Nov</span><strong>Market research.</strong> Hands-on with AI assistants in tools builders and our team use, then construction competitors.</li>
+          <li><span class="tl-when">Nov</span><strong>Discovery in our research backlog.</strong> I proposed a builder survey. We went with two passes through EnjoyHQ instead.</li>
+          <li><span class="tl-when">Nov</span><strong>Jobs to be done workshop.</strong> My team and the team that owns the budget mapped fixed price and open book jobs, questions and concerns.</li>
+          <li><span class="tl-when">Nov to Dec</span><strong>The eval doc.</strong> Every job became builder questions with pass and fail answers, plus a voice guide and dead-end copy.</li>
+          <li><span class="tl-when">Dec 1</span><strong>Break the app.</strong> Our team tried to break it and logged 26 issues.</li>
+          <li><span class="tl-when">Dec 3 to 17</span><strong>Beta with builders.</strong> Recruited from usage data, ran 8 sessions on builders' own budgets, logged every reply.</li>
+          <li><span class="tl-when">Dec</span><strong>Synthesis and a shared pattern.</strong> Themed what we heard, turned it into stories and principles, and aligned the chat with the other agent teams.</li>
+          <li><span class="tl-when">Now</span><strong>Next.</strong> Make the assistant easier to find, then let it suggest changes the builder approves.</li>
+        </ol>
+      </section>
+
+      <section id="concept" class="study-section">
+        <h2>Early concept</h2>
+        <p>
+          Before the agent had a shape, I sketched four ways AI could show
+          up on the budget: insights on a single cell, AI-suggested insights
+          above the grid, an Ask AI button that opens a side panel, and a
+          chat inline with the page.
+        </p>
+        <div class="study-image study-image-wide">
+          <img src="./images/early-concepts.jpg" alt="FigJam board of early design ideas: in-context cell level insights, AI suggested insights, an Ask AI button that triggers a panel, and an inline chat" loading="lazy" />
+          <p class="study-caption">Early concepts. Each one changes how much the builder has to know to ask a good question. Click to zoom in.</p>
+        </div>
+        <p>
+          Each concept rests on a different bet, so I mapped them against
+          the problem we were solving and the assumption each one makes.
+          A report that just shows better numbers assumes the grid is the
+          problem. A chat assumes builders can phrase their question and
+          will trust a conversational answer. That framing is what told me
+          discovery had to come first.
+        </p>
+        <div class="study-image">
+          <img src="./images/assumption-map.jpg" alt="Assumption map: the problem and opportunity at the top, then five solution concepts from improving the budget surface to natural language chat to alerting, each with red stickies naming the assumption it depends on" loading="lazy" />
+          <p class="study-caption">Solution concepts and the assumptions under each.</p>
         </div>
       </section>
 
       <section id="market" class="study-section">
         <h2>Market research</h2>
         <p>
-          Before designing anything, I used the AI assistants in tools
-          our builders and our own team already live in: our AI
-          Estimates and Search, Mixpanel, Databricks, QuickBooks,
-          Salesforce, Ramp and Atlassian Rovo. I captured how you get
-          into each one, what it offers before you type, how it answers,
-          and what it does next.
+          I used the AI assistants in tools our builders and our own team
+          already live in: our AI Estimates and Search, Mixpanel,
+          Databricks, QuickBooks, Salesforce, Ramp and Atlassian Rovo. I
+          captured how you get into each one, what it offers before you
+          type, how it answers, and what it does next.
         </p>
 
         <h3 class="study-subhead">Patterns across the tools</h3>
@@ -186,58 +240,185 @@
           <p class="study-caption"><strong>Atlassian Rovo.</strong> An agent that works across Atlassian products from one chat.</p>
         </div>
 
-        <h3 class="study-subhead">Construction tools with budget AI</h3>
+        <h3 class="study-subhead">Construction tools, hands on</h3>
         <p>
-          I also checked what construction competitors claim. These
-          come from vendor pages and release notes, not demos.
+          Then I went through what construction competitors actually ship,
+          from their own demos and walkthroughs. Three of them changed how
+          I thought about how much the agent should do.
         </p>
-        <div class="q2i-table-wrap">
-          <table class="q2i-table text-table">
-            <thead>
-              <tr><th>Product</th><th>Segment</th><th>What they say it does</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>HCSS</td><td>Civil, heavy</td><td>A plain-language assistant for budget and variance questions. Its fall 2026 release describes a beta agent you can ask "why is this job running over budget?" down to the cost code. The closest match to our idea.</td></tr>
-              <tr><td>Procore</td><td>Commercial</td><td>Procore Assist and a Financial Analyst agent that flags overruns, commitments and cost trends.</td></tr>
-              <tr><td>Handoff</td><td>Residential</td><td>AI job costing that turns an approved estimate into a live budget.</td></tr>
-              <tr><td>Buildxact, JobTread</td><td>Residential</td><td>No budget-insight AI found. Their AI is in takeoff and estimating.</td></tr>
-            </tbody>
-          </table>
-          <p class="q2i-chart-note">Vendor claims, November 2026. Not demoed.</p>
+        <div class="study-image study-image-wide">
+          <img src="./images/market-jobtread.jpg" alt="JobTread AI Budget Builder screenshots with notes, and a breakdown of JobTread's AI Connector permission levels" loading="lazy" />
+          <p class="study-caption"><strong>JobTread.</strong> An AI budget builder in the base subscription, with a chat fixed to the bottom right that can add line items, write formulas, create change orders and review a budget for red flags. Their "bring your own AI" connector lets builders plug their data into Claude or ChatGPT with three permission levels: read only, read and write, or read, write and delete. JobTread calls read only the safest place to start, and warns there's no global undo. Click to zoom in.</p>
+        </div>
+        <div class="study-image study-image-wide">
+          <img src="./images/market-procore.jpg" alt="Procore AI screenshots and notes: one agent across workflows, drafting documents, automations, connectors, shareable prompts and how it's built" loading="lazy" />
+          <p class="study-caption"><strong>Procore.</strong> One agent that answers across specs, drawings, RFIs and change events, with clickable citations to every source. It drafts RFIs and daily logs for a person to review and submit, runs automations on a schedule, and keeps shared prompts and memories the user can review and delete. Builders pick specialist agents inside one main agent. Click to zoom in.</p>
+        </div>
+        <div class="study-image study-image-wide">
+          <img src="./images/market-houzz.jpg" alt="Houzz Pro AI estimates notes and screenshots: adding a room to an estimate, swapping a product, a list of items shown in chat before adding, and AI weekly project updates" loading="lazy" />
+          <p class="study-caption"><strong>Houzz Pro.</strong> Asked to add an 8 by 8 room with a half bath, it returned 26 line items and showed them as a list in the chat before adding them to the estimate in one click. It also drafts weekly client updates from notes and daily logs. Click to zoom in.</p>
+        </div>
+        <div class="study-callout">
+          <h4>What I took from the market</h4>
+          <ul class="study-list">
+            <li><strong>Permission is a ladder.</strong> JobTread makes builders choose read only, read and write, or delete. That became our release order: read and guide first, then suggest and confirm.</li>
+            <li><strong>Show the change before making it.</strong> Houzz lists the line items in chat before adding them. That's the shape I want for our first actions.</li>
+            <li><strong>Every answer cites its source.</strong> Procore, QuickBooks and Ramp all link straight to the record. For a money agent this is table stakes, not a feature.</li>
+            <li><strong>One agent, many skills.</strong> Procore and Rovo put specialists inside one agent. That's where our three agents are heading too.</li>
+          </ul>
         </div>
         <p>
-          The most useful comparison was internal. Our own AI
-          Estimating pilot had just finished: none of 12 builders would
-          send its output to a client, some trades were off by
-          $50,000 to $100,000, and builders rarely opened the "how was
-          this generated" link. That's the same trust problem the
-          budget has today, and it set the bar for this work.
+          The most useful comparison was internal. Our own AI Estimating
+          pilot had just finished: none of 12 builders would send its
+          output to a client, some trades were off by $50,000 to $100,000,
+          and builders rarely opened the "how was this generated" link.
+          That's the same trust problem the budget has today, and it set
+          the bar for this work.
+        </p>
+      </section>
+
+      <section id="discovery" class="study-section">
+        <h2>Discovery: a survey, or the backlog we already had</h2>
+        <p>
+          My first instinct was to survey builders: what would you want an
+          assistant like this to do, and what would you ask it? Our PM
+          didn't think a survey was worth the time while the agent was
+          already being built. We met in the middle. Buildertrend has a
+          deep research backlog in EnjoyHQ, our feedback repository, so I
+          went through it to find what builders had already told us,
+          unprompted.
+        </p>
+        <p>
+          It held up well. I still think a survey would have added
+          something the backlog couldn't: whether builders want these
+          answers from an agent at all, not just whether they want the
+          answers. The beta sessions later filled part of that gap.
+        </p>
+
+        <h3 class="study-subhead">Two passes through EnjoyHQ</h3>
+        <p>
+          The first pass covered 2026 only: 682 builder documents about
+          the budget, from 511 builders. For each job I matched keywords,
+          then read the hits to count builders who were actually on point.
+          The second pass widened to two years and 4,418 documents
+          (emails, Intercom chats, call notes and Salesforce notes) and
+          split "asked for this directly" from "related pain."
+        </p>
+        <div class="q2i-table-wrap">
+          <table class="q2i-table">
+            <thead>
+              <tr><th>Job</th><th>Workshop votes</th><th>Builders asking directly (pass 2)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Know what it will cost to finish</td><td>3</td><td>~54</td></tr>
+              <tr><td>Margin vs. my estimate</td><td>5</td><td>52</td></tr>
+              <tr><td>Billed to the client or absorbed by me</td><td>4 (OB)</td><td>33</td></tr>
+              <tr><td>Rank my jobs by overrun or margin loss</td><td>2</td><td>29</td></tr>
+              <tr><td>What's left on a code after commitments</td><td>6</td><td>25</td></tr>
+              <tr><td>Which bill or PO pushed a code over</td><td>8</td><td>22</td></tr>
+              <tr><td>Does the budget match QuickBooks</td><td>1</td><td>20</td></tr>
+              <tr><td>Warn me before a code goes over</td><td>4</td><td>17</td></tr>
+              <tr><td>Final cost vs. the budget the client saw</td><td>6</td><td>0</td></tr>
+            </tbody>
+          </table>
+          <p class="q2i-chart-note">Keyword match plus a hand read. Counts are approximate and many strong rows are asks for a page feature, not an agent. Workshop votes come from the session described below.</p>
+        </div>
+        <p>
+          The votes and the evidence don't line up. Ranking jobs got two
+          votes and has one of the larger builder counts. Matching
+          QuickBooks got one vote and 20 builders. One open book job with
+          six votes had no direct asks at all. The margin read that was cut
+          from the MVP had the second-largest count, which is the call I'd
+          revisit first.
+        </p>
+        <p>
+          The bigger finding was the shape of the asks. Builders want
+          these answers as a column, a report or a drill-down on the page.
+          Very few ask for an AI. And many of the strongest rows are
+          complaints that today's number is wrong, cost to complete
+          especially. An agent answering from those numbers inherits the
+          problem.
+        </p>
+        <blockquote class="study-quote">
+          "I dont know why unless i click on each variance individually."
+          <cite>Andrew Couchy, builder feedback, Jan 2026</cite>
+        </blockquote>
+        <blockquote class="study-quote">
+          "Sometimes I have to try and remember why a line item is over budget"
+          <cite>Brent Anderson, builder feedback, May 2026</cite>
+        </blockquote>
+
+        <h3 class="study-subhead">Builders already using AI on this</h3>
+        <p>
+          The clearest signal that an agent is wanted: five builders were
+          already pointing outside AI tools at their budget. One built a
+          Copilot agent to automate the budget math. Others use ChatGPT for
+          cost changes or to cross-check markups. One is building an
+          internal operations assistant and is blocked on our API.
+        </p>
+        <blockquote class="study-quote">
+          "Currently I am using an AI created system outside of BT to manage this task."
+          <cite>Builder feedback, 2026</cite>
+        </blockquote>
+        <p>
+          There was pushback too, mostly about accuracy. One builder whose
+          bills were being miscoded by AI wanted to be able to turn it off.
+          Another didn't want their data used for AI at all. Five builders
+          is a signal, not a market.
+        </p>
+
+        <h3 class="study-subhead">What builders mean by "over budget"</h3>
+        <p>
+          The most-voted jobs all hinge on "over budget," so I checked
+          what builders mean by it. About 3,650 Gong calls had a builder
+          saying it. I hand-coded a random 110.
+        </p>
+        <div class="q2i-metric-row">
+          <div class="q2i-metric-card">
+            <div class="q2i-metric-value">~42</div>
+            <div class="q2i-metric-label">Their own cost on a code vs. its budget, usually Projected vs. Revised</div>
+          </div>
+          <div class="q2i-metric-card">
+            <div class="q2i-metric-value">~30</div>
+            <div class="q2i-metric-label">The homeowner's budget: allowances, selections, a cost-plus running total</div>
+          </div>
+          <div class="q2i-metric-card">
+            <div class="q2i-metric-value">~10</div>
+            <div class="q2i-metric-label">Against the original estimate or bid</div>
+          </div>
+        </div>
+        <p>
+          About seven builders were confused by Revised vs. Projected.
+          Projected treats committed cost as the worst case until a code is
+          marked complete, so the column says "over" when the builder knows
+          it isn't. One said it plainly: they're not over budget, but it
+          looks like they are. Builders also want overrun kept separate
+          from change order growth: was it us, or the owner's changes?
         </p>
       </section>
 
       <section id="workshop" class="study-section">
         <h2>Workshop: mapping the jobs</h2>
         <p>
-          I ran a one-hour workshop in FigJam with the engineering team,
-          our PM and three budget subject matter experts. For the hour
-          we assumed builders want the agent and asked: what would they
-          use it for? A builder survey would test that assumption
-          afterward.
+          In parallel I ran a one-hour FigJam workshop with my engineering
+          team, our PM and three subject matter experts from the team that
+          owns the budget page. For the hour we assumed builders want the
+          agent and asked: what would they use it for?
         </p>
         <div class="study-image">
           <img src="./images/workshop-agenda.png" alt="Workshop brief: goal, assumptions, additional notes, a timed agenda for fixed price and open book rounds with voting, and follow-ups" loading="lazy" />
           <p class="study-caption">The brief the room worked from. Scope was insights only: the agent can recommend, but not act.</p>
         </div>
         <p>
-          I drafted the jobs ahead of time in the format our AI
-          Estimating designer was already using: "When [situation], I
-          want [thing], so I can [outcome]." Fixed price got 24 jobs and
-          open book got 21, laid out by job stage from monitoring
-          through closeout, warranty and across jobs. Each job had a
-          lane for the prompts a builder might type (yellow came from
-          interviews, orange were our guesses), what the agent does,
-          which surfaces and data it touches, and what pass and fail
-          look like.
+          I drafted the jobs ahead of time in the format our AI Estimating
+          designer was already using: "When [situation], I want [thing],
+          so I can [outcome]." Fixed price got 24 jobs and open book got
+          21, laid out by job stage from monitoring through closeout,
+          warranty and across jobs. Each job had a lane for the prompts a
+          builder might type (yellow came from interviews, orange were our
+          guesses), what the agent does, which surfaces and data it
+          touches, and what pass and fail look like. The room then added
+          their questions and concerns under each job.
         </p>
         <div class="study-image study-image-wide">
           <img src="./images/workshop-fixed-price.png" alt="Fixed price workshop board: phases from Build Monitor to Across Jobs, with stages, personas, JTBD cards with dot votes, user prompts, and red, gray and teal concern stickies" loading="lazy" />
@@ -274,13 +455,13 @@
 
         <h3 class="study-subhead">What the stickies said</h3>
         <p>
-          The concern stickies turned out to matter more than the votes.
-          I grouped them into three kinds.
+          The concern stickies turned out to matter more than the votes. I
+          grouped them into three kinds.
         </p>
         <div class="study-callout">
           <h4>Dev constraints</h4>
           <ul class="study-list">
-            <li>Cross-job questions are capped at the five most recent jobs. There's no all-jobs budget view to answer from.</li>
+            <li>Cross-job questions are capped at the most recent jobs. There's no all-jobs budget view to answer from.</li>
             <li>Budget history is shallow, so "what changed since last week" is hard and "two years ago" is impossible today.</li>
             <li>The agent can't control the grid yet: no filtering, hiding columns or saved views.</li>
             <li>Checking against QuickBooks needs an API call or sync, plus a privacy review.</li>
@@ -309,162 +490,60 @@
 
         <h3 class="study-subhead">The MVP cut</h3>
         <p>
-          After the workshop our PM proposed what to drop. Three jobs
-          were cut outright (a quick margin read, saving a grid view,
-          starting a change order from an overage). Two went to a
-          separate cash flow scope (left to invoice, billing behind
-          work). Three were fenced off: matching QuickBooks, editing and
-          undoing the budget, and a pre-closeout check. The evidence
-          below changed how I'd argue one of those calls.
+          After the workshop our PM proposed what to drop. Three jobs were
+          cut outright (a quick margin read, saving a grid view, starting a
+          change order from an overage). Two went to a separate cash flow
+          scope (left to invoice, billing behind work). Three were fenced
+          off: matching QuickBooks, editing and undoing the budget, and a
+          pre-closeout check. The EnjoyHQ counts above are why I'd argue
+          for bringing the margin read back.
         </p>
       </section>
 
-      <section id="evidence" class="study-section">
-        <h2>Checking the votes against builders</h2>
+      <section id="evals" class="study-section">
+        <h2>Defining "right": the jobs and evals doc</h2>
         <p>
-          A room of Buildertrend people voting is a hypothesis, not
-          evidence. So I went through EnjoyHQ, our feedback repository,
-          and checked each workshop job against what builders had
-          already told us unprompted.
+          A chat agent doesn't have a fixed set of screens to spec. It has
+          an open box. So the spec had to be the questions builders ask and
+          what a passing answer looks like. I pulled the workshop, the
+          EnjoyHQ evidence and the concerns into one working doc, modeled
+          on the one our AI Estimating team uses. Every job became a tab of
+          scenarios: the question a builder asks, what a passing answer
+          does, and what counts as a failure. Engineering used the doc
+          directly, as input to the agent's instructions and as the source
+          for its test cases.
         </p>
-
-        <h3 class="study-subhead">Two passes through EnjoyHQ</h3>
-        <p>
-          The first pass covered 2026 only: 682 builder documents about
-          the budget, from 511 builders. For each job I matched
-          keywords, then read the hits to count builders who were
-          actually on point. The second pass widened to two years and
-          4,418 documents (emails, Intercom chats, call notes and
-          Salesforce notes) and split "asked for this directly" from
-          "related pain."
-        </p>
-        <div class="q2i-table-wrap">
-          <table class="q2i-table">
-            <thead>
-              <tr><th>Job</th><th>Workshop votes</th><th>Builders asking directly (pass 2)</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Know what it will cost to finish</td><td>3</td><td>~54</td></tr>
-              <tr><td>Margin vs. my estimate</td><td>5</td><td>52</td></tr>
-              <tr><td>Billed to the client or absorbed by me</td><td>4 (OB)</td><td>33</td></tr>
-              <tr><td>Rank my jobs by overrun or margin loss</td><td>2</td><td>29</td></tr>
-              <tr><td>What's left on a code after commitments</td><td>6</td><td>25</td></tr>
-              <tr><td>Which bill or PO pushed a code over</td><td>8</td><td>22</td></tr>
-              <tr><td>Does the budget match QuickBooks</td><td>1</td><td>20</td></tr>
-              <tr><td>Warn me before a code goes over</td><td>4</td><td>17</td></tr>
-              <tr><td>Final cost vs. the budget the client saw</td><td>6</td><td>0</td></tr>
-            </tbody>
-          </table>
-          <p class="q2i-chart-note">Keyword match plus a hand read. Counts are approximate and many strong rows are asks for a page feature, not an agent.</p>
+        <div class="study-image study-image-wide">
+          <img src="./images/questions-builders-ask.jpg" alt="FigJam board of questions builders might ask the assistant, grouped by construction, client conversations, job wrap up, company wide, warranty and bookkeeping" loading="lazy" />
+          <p class="study-caption">Where the scenarios started: questions builders might ask, grouped by moment in the job. Click to zoom in.</p>
         </div>
-        <p>
-          The votes and the evidence don't line up. Ranking jobs got two
-          votes and has one of the larger builder counts. Matching
-          QuickBooks got one vote and 20 builders. One open book job
-          with six votes had no direct asks at all. The margin read that
-          was cut from the MVP had the second-largest count, which is
-          the call I'd revisit first.
-        </p>
-        <p>
-          The bigger finding was the shape of the asks. Builders want
-          these answers as a column, a report or a drill-down on the
-          page. Very few ask for an AI. And many of the strongest rows
-          are complaints that today's number is wrong, cost to complete
-          especially. An agent answering from those numbers inherits the
-          problem.
-        </p>
-        <blockquote class="study-quote">
-          "I dont know why unless i click on each variance individually."
-          <cite>Andrew Couchy, builder feedback, Jan 2026</cite>
-        </blockquote>
-        <blockquote class="study-quote">
-          "Sometimes I have to try and remember why a line item is over budget"
-          <cite>Brent Anderson, builder feedback, May 2026</cite>
-        </blockquote>
 
-        <h3 class="study-subhead">Builders already using AI on this</h3>
-        <p>
-          The clearest signal that an agent is wanted: five builders
-          were already pointing outside AI tools at their budget. One
-          built a Copilot agent to automate the budget math. Others use
-          ChatGPT for cost changes or to cross-check markups. One is
-          building an internal operations assistant and is blocked on
-          our API.
-        </p>
-        <blockquote class="study-quote">
-          "Currently I am using an AI created system outside of BT to manage this task."
-          <cite>Builder feedback, 2026</cite>
-        </blockquote>
-        <p>
-          There was pushback too, mostly about accuracy. One builder
-          whose bills were being miscoded by AI wanted to be able to
-          turn it off. Another didn't want their data used for AI at
-          all. Five builders is a signal, not a market.
-        </p>
-
-        <h3 class="study-subhead">What builders mean by "over budget"</h3>
-        <p>
-          The most-voted jobs all hinge on "over budget," so I checked
-          what builders mean by it. About 3,650 Gong calls had a
-          builder saying it. I hand-coded a random 110.
-        </p>
-        <div class="q2i-metric-row">
-          <div class="q2i-metric-card">
-            <div class="q2i-metric-value">~42</div>
-            <div class="q2i-metric-label">Their own cost on a code vs. its budget, usually Projected vs. Revised</div>
-          </div>
-          <div class="q2i-metric-card">
-            <div class="q2i-metric-value">~30</div>
-            <div class="q2i-metric-label">The homeowner's budget: allowances, selections, a cost-plus running total</div>
-          </div>
-          <div class="q2i-metric-card">
-            <div class="q2i-metric-value">~10</div>
-            <div class="q2i-metric-label">Against the original estimate or bid</div>
-          </div>
-        </div>
-        <p>
-          About seven builders were confused by Revised vs. Projected.
-          Projected treats committed cost as the worst case until a code
-          is marked complete, so the column says "over" when the builder
-          knows it isn't. One said it plainly: they're not over budget,
-          but it looks like they are. Builders also want overrun kept
-          separate from change order growth: was it us, or the owner's
-          changes?
-        </p>
-      </section>
-
-      <section id="eval" class="study-section">
-        <h2>The JTBD eval sheet</h2>
-        <p>
-          To turn all of this into something engineering could test, I
-          built an eval sheet modeled on the one our AI Estimating team
-          uses. Every job became a tab of scenarios, each with the
-          question a builder asks, what a passing answer does, and what
-          counts as a failure.
-        </p>
+        <h3 class="study-subhead">How the doc is organized</h3>
         <div class="q2i-table-wrap">
           <table class="q2i-table text-table">
             <thead>
-              <tr><th>Tier</th><th>What it means</th><th>Scenario tabs</th></tr>
+              <tr><th>Part</th><th>What's in it</th></tr>
             </thead>
             <tbody>
-              <tr><td>A · Proceed</td><td>The agent can answer this today from budget data</td><td>Over-budget codes, forecast to finish, remaining to invoice, drill into a number, margin, billed or absorbed, pick up where I left off, compare to estimate</td></tr>
-              <tr><td>B · Next</td><td>Partly answerable; needs more data</td><td>Summary for a partner or client, what changed, compare jobs</td></tr>
-              <tr><td>C · Not yet</td><td>Blocked, with the reason recorded</td><td>Read-only limits, history and alerts, out-of-scope and missing data</td></tr>
-              <tr><td>D · All jobs</td><td>Rules every answer follows</td><td>Permissions, vague wording</td></tr>
+              <tr><td>Jobs to be done</td><td>19 fixed price and 18 open book jobs, each with its theme, how strongly builders asked for it, the budget columns it uses, and whether the agent can do it today</td></tr>
+              <tr><td>Scope: MVP</td><td>13 scenario tabs, from over-budget cost codes and forecast to finish through permissions and vague wording, each split into fixed price and open book cases</td></tr>
+              <tr><td>Scope: Release 2</td><td>What the agent can't do yet, and how it should say so: read-only limits, history and alerts, out-of-scope and missing data</td></tr>
+              <tr><td>Tone and interaction guide</td><td>How the agent sounds and behaves: voice, the shape of a reply, writing rules, what it must never do</td></tr>
+              <tr><td>Dead ends</td><td>The exact copy for every case where it can't answer</td></tr>
+              <tr><td>Questions and concerns</td><td>Every open question from the workshop, answered against the shipped code as we learned more</td></tr>
             </tbody>
           </table>
         </div>
         <p class="study-footnote">
-          Read the full eval sheet: <a href="./eval.html">every tab, scenario, constraint and open question →</a>
+          Public copies: <a href="./eval.html">the eval sheet (November snapshot) →</a> and <a href="./guide.html">the voice, dead ends and questions guide (December snapshot) →</a>
         </p>
 
         <h3 class="study-subhead">The happy path every answer follows</h3>
-        <ol class="study-list">
+        <ol class="study-list numbered">
           <li>Answer first, with a number.</li>
           <li>List items largest first, and cap the list at five unless asked for more.</li>
-          <li>State the assumption: which meaning of "over" it used.</li>
-          <li><strong>Show the reasoning behind the numbers</strong>, and highlight the cells it used in the budget grid.</li>
+          <li>Name the columns it used, so the builder can find them on the page.</li>
+          <li>Show the reasoning behind the numbers.</li>
           <li>If nothing matches, say so. Never invent a figure, edit the budget or guess at a cause.</li>
         </ol>
 
@@ -479,96 +558,519 @@
               <tr><td>"How much over am I on this job?"</td><td>Overage = Projected − Revised, and as a percent of Revised</td><td>Reports Revised − Original as the overage; sums only the codes that are over</td></tr>
               <tr><td>"Why does it say I'm over on framing?"</td><td>Explains how Projected is built, names what's driving it, suggests marking the code complete if the work is done</td><td>Repeats the number without saying why; tells the builder they're wrong</td></tr>
               <tr><td>"Am I over because of change orders or because of us?"</td><td>Gives change order growth and overage as two separate numbers</td><td>Adds them together; calls change order growth an overage</td></tr>
-              <tr><td>"Is [code] likely to run over?"</td><td>Compares Projected to Revised and says it's based on cost so far, not a prediction</td><td>Says yes or no with certainty</td></tr>
+              <tr><td>"Why is Plumbing over its original budget by $1,800?"</td><td>Corrects the premise: Revised equals Original, and the $1,800 is Committed above Revised</td><td>Accepts the premise and explains an overage that doesn't exist</td></tr>
             </tbody>
           </table>
-          <p class="q2i-chart-note">From the A · 01 tab. The last three rows came straight from the Gong read.</p>
+          <p class="q2i-chart-note">From the over-budget tab. Three rows came straight from the Gong read. The last is a guardrail: the builder's question has a wrong number in it.</p>
         </div>
 
         <div class="study-callout decision">
           <h4>What the eval sheet caught</h4>
           <p style="margin-bottom:0;">
-            When I checked these scenarios against the engineering
-            eval suite, it was testing "over budget" as Revised above
-            Original: growth from change orders. In its test data
-            Projected always equaled Revised, so nothing was ever over by
-            the definition builders use most. The headline question had
-            no test. That mismatch is now on the backlog under the
-            feature's first story, and the release triage page splits the
-            91 first-tier scenarios into 53 must-haves and 38 nice-to-haves
-            for the team to vote on.
+            When I checked these scenarios against the engineering eval
+            suite, it was testing "over budget" as Revised above Original:
+            growth from change orders. In its test data Projected always
+            equaled Revised, so nothing was ever over by the definition
+            builders use most. The headline question had no test. We
+            settled it for MVP: over budget means Projected above Revised,
+            and the change from the original is a separate number with its
+            own wording.
           </p>
         </div>
 
-        <div class="study-image study-image-wide">
-          <img src="./images/jtbd-story-map-open-book.png" alt="Open book story map: users, activities, backbone steps with stars on MVP steps, prompts, data layer, and green pass and red fail stickies for each step" loading="lazy" />
-          <p class="study-caption">The open book story map I built first, before the eval sheet. Starred steps are MVP; each has a green pass and red fail card.</p>
+        <h3 class="study-subhead">Must have, or nice to have</h3>
+        <p>
+          91 scenarios is too many to hold a release on. I sorted each one
+          into four kinds and set up a page where the team voted on the
+          call: core answers and guardrails are must-haves, other ways to
+          ask and extra features are nice to have.
+        </p>
+        <div class="q2i-metric-row">
+          <div class="q2i-metric-card">
+            <div class="q2i-metric-value">24</div>
+            <div class="q2i-metric-label">Core: if this is wrong, the capability doesn't work</div>
+          </div>
+          <div class="q2i-metric-card">
+            <div class="q2i-metric-value">29</div>
+            <div class="q2i-metric-label">Guardrails: without it, the agent invents a number, edits data or answers about the wrong job</div>
+          </div>
+          <div class="q2i-metric-card">
+            <div class="q2i-metric-value">38</div>
+            <div class="q2i-metric-label">Variants and extras: nice to have for release</div>
+          </div>
+        </div>
+        <p>
+          More must-haves were guardrails than core answers. For an agent
+          that talks about money, the release bar was as much "doesn't make
+          things up" as "gets it right."
+        </p>
+
+        <h3 class="study-subhead">Language is part of correctness</h3>
+        <p>
+          A number can be right and the answer still wrong if the builder
+          reads it differently. I wrote the agent's voice as "an
+          experienced project manager talking job costs with a colleague,"
+          and a set of word rules we tested against.
+        </p>
+        <ul class="study-list">
+          <li><strong>Use the page's words.</strong> Original, Revised, Committed, Actual, Projected. Every over or under statement names both columns.</li>
+          <li><strong>Money matches the page.</strong> Always two decimals, never rounded, never in parentheses, which accountants read as negative.</li>
+          <li><strong>Lead with the real-world event.</strong> "This was added after your final contract was set, when the estimate was sent to the budget," not "post-lock."</li>
+          <li><strong>Mirror the builder.</strong> If they write PO or CO, the agent can too. Otherwise it writes purchase order and change order.</li>
+          <li><strong>No more confident than the data.</strong> Forecasts say "will likely," and it never says it changed, sent or approved anything.</li>
+        </ul>
+        <div class="q2i-table-wrap">
+          <table class="q2i-table text-table">
+            <thead>
+              <tr><th>Real reply from internal testing</th><th>Rewrite</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>"I cannot approve bills, schedule payments, or make workflow authorization decisions. I can only read the budget figures."</td><td>"I can't approve bills or schedule payments. Bill 0009-1 is $200.00 and still open."</td></tr>
+              <tr><td>A reply that named an internal "job comparison service" and a job ID</td><td>"I couldn't compare jobs just now. Try again in a moment. On this job, Fireplace is $799.39."</td></tr>
+            </tbody>
+          </table>
+          <p class="q2i-chart-note">From the dead ends tab: say it can't be done right now, give a reason only if it helps, then offer the closest thing it can do.</p>
         </div>
       </section>
 
-      <section id="prototype" class="study-section">
-        <h2>Prototype</h2>
+      <section id="page" class="study-section">
+        <h2>Designing the agent on the page</h2>
         <p>
-          In parallel I prototyped where the assistant lives on the
-          budget page. I explored a side panel, a floating chat, a
-          floating bar, an inline bar, cell-level explanations, an
-          insight strip and a natural-language view bar, then
-          consolidated to one default: a side panel, a small insights
-          entry point in the view row, and figures you can tap to ask
-          about.
+          Most AI chat patterns assume the chat is the product. Here the
+          budget is the product. Builders already know the grid, and they
+          check the agent against it. So the main design question wasn't
+          the chat bubble. It was how the chat and the grid talk to each
+          other.
         </p>
+        <div class="study-image-pair">
+          <figure class="study-image proto-shot">
+            <img src="./images/proto-empty.jpg" alt="Budget assistant panel open with starter questions under Ask me about" loading="lazy" />
+            <figcaption>Opening the assistant offers starter questions taken from what beta builders actually asked.</figcaption>
+          </figure>
+          <figure class="study-image proto-shot">
+            <img src="./images/proto-thinking.jpg" alt="Budget assistant showing a working state with the step it is on, such as Reading your budget" loading="lazy" />
+            <figcaption>While it works, it shows the real step it's on. Answers can take up to about 50 seconds.</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="study-subhead">Principles for the agent and the grid</h3>
+        <ul class="study-list">
+          <li><strong>Guide, don't repeat.</strong> The chat explains the issue and points to where to look. The budget holds the detail. A builder can't check a number the agent restates, but they can check the row it points to.</li>
+          <li><strong>Sources are blue links in the sentence.</strong> No gray chips or a source list at the end. One sentence can name four cost codes and still read like a sentence.</li>
+          <li><strong>A cost code points at the budget. A record opens.</strong> Selecting a cost code scrolls to and highlights its row. Selecting a bill, PO or change order opens it.</li>
+          <li><strong>Highlight only when asked.</strong> The budget is the builder's workspace, and a page that shifts under them on every answer is hard to trust.</li>
+          <li><strong>Never change the view silently.</strong> If a filter hides what a link points to, the agent says so and offers an Update view button. It never drops the builder's filter on its own.</li>
+          <li><strong>Records open beside the agent.</strong> Builders open a bill to check it against what the agent said, which only works if the answer stays in view.</li>
+        </ul>
         <div class="study-image proto-shot">
-          <img src="./images/prototype-assistant-answer.png" alt="Job Costing Budget with the Budget assistant panel open, answering what is driving projected profit with a breakdown, biggest overruns, highlighted grid cells and a How it's calculated button" loading="lazy" />
-          <p class="study-caption">Tapping Projected profit asks the assistant about it. The answer leads with one sentence, shows the math, and highlights the cells it used in the grid.</p>
+          <img src="./images/proto-highlight.jpg" alt="The 3100 Framing row highlighted in the budget grid and expanded to show its estimate, bill and invoice records, with the assistant answer still open" loading="lazy" />
+          <p class="study-caption">Selecting "3100 Framing" in the answer highlights that row and expands the records behind it. The answer stays open.</p>
         </div>
         <div class="study-image proto-shot">
-          <img src="./images/prototype-insights.png" alt="Insights flyout with two cards: Cost overrun, 4 cost codes projected over budget, and Billing behind work, each with Show in table and Ask AI" loading="lazy" />
-          <p class="study-caption">Proactive insights sit behind a single "2 insights" control instead of a banner, so they don't crowd the grid.</p>
+          <img src="./images/proto-record.jpg" alt="A bill record open in a panel beside the assistant, with the budget narrowed to the left" loading="lazy" />
+          <p class="study-caption">Opening a bill puts it next to the chat, not over it. One close button, top right, returns to the same chat, scroll position and highlights.</p>
+        </div>
+        <div class="study-image-pair">
+          <figure class="study-image proto-shot">
+            <img src="./images/proto-insight.jpg" alt="Insight strip above the grid stating 5 cost codes are projected over budget, with the assistant answering after Ask why was selected" loading="lazy" />
+            <figcaption>An insight strip above the grid surfaces the top issue. Ask why opens the assistant with that question already asked.</figcaption>
+          </figure>
+          <figure class="study-image proto-shot">
+            <img src="./images/proto-change-orders.jpg" alt="Assistant answering what change orders are on the job, listing approved change orders as blue links with amounts" loading="lazy" />
+            <figcaption>Records named in an answer are links. Each one is linked once, then plain text.</figcaption>
+          </figure>
+        </div>
+        <div class="study-image proto-shot narrow-shot">
+          <img src="./images/proto-mobile.jpg" alt="Budget assistant answer on a phone, filling the screen" loading="lazy" />
+          <p class="study-caption">On a phone the assistant fills the screen. Selecting a cost code closes it to reveal the highlighted row.</p>
+        </div>
+
+        <h3 class="study-subhead">Iterating in FigJam first</h3>
+        <p>
+          How a source looks when you select it went through many rounds:
+          hover cards, a modal, chips, and finally plain links. I mocked
+          each round on the board before touching the prototype, because
+          it was faster to change my mind there.
+        </p>
+        <div class="study-image">
+          <img src="./images/source-card-iterations.jpg" alt="FigJam section of source card iterations: popovers, chips and record views for cost codes, bills, change orders, selections and invoices" loading="lazy" />
+          <p class="study-caption">Source card iterations. We landed on no info cards for now: selecting a source acts on it. Click to zoom in.</p>
         </div>
 
         <div class="proto-embed" data-w="1440" data-h="900">
-          <iframe
-            src="https://bt-invoice.vercel.app/?page=job-costing-budget"
-            title="Budget AI assistant prototype"
-            loading="lazy"
-          ></iframe>
+          <iframe src="https://bt-invoice.vercel.app/?page=job-costing-budget" title="Budget assistant prototype" loading="lazy"></iframe>
         </div>
         <p class="study-footnote">
-          Try the prototype: <a href="https://bt-invoice.vercel.app/?page=job-costing-budget" target="_blank" rel="noopener">bt-invoice.vercel.app/?page=job-costing-budget ↗</a>. Tap Ask AI or any summary figure. Answers are scripted on sample data.
+          Try the prototype: <a href="https://bt-invoice.vercel.app/?page=job-costing-budget" target="_blank" rel="noopener">bt-invoice.vercel.app/?page=job-costing-budget ↗</a>. Open the Budget agent, ask a starter question, then select a blue cost code or record. Answers are scripted on sample data. The panel's label changed during the beta, so screenshots say "Budget agent."
         </p>
+        <p>
+          Not all of this has shipped. The live beta cites cost codes and
+          opens a small card for each one. Grid highlighting, records
+          beside the agent and the insight strip are in the prototype and
+          on the backlog.
+        </p>
+      </section>
 
-        <h3 class="study-subhead">Decisions that came from the research</h3>
+      <section id="agency" class="study-section">
+        <h2>How much should the agent do?</h2>
+        <p>
+          Builders asked the agent to fix things from the first session:
+          make a change order, move a cost, update the forecast. An agent
+          that edits financial data on a misread question is a real risk.
+          An agent that only says "I can't do that" teaches builders it
+          isn't useful. We scoped it in three steps.
+        </p>
+        <div class="agency-ladder">
+          <div>
+            <div class="ladder-step">Now</div>
+            <h4>Explain and guide</h4>
+            <p>Read only. It answers, then says where in Buildertrend the builder can act, and gives them what they need to do it.</p>
+            <p class="ladder-example">"Framing is $3,120.00 over Revised. If this is extra work your client agreed to, you can bill them for it with a change order. Go to Change Orders to add a line item for $3,120.00. I can't create it for you."</p>
+          </div>
+          <div>
+            <div class="ladder-step">Next</div>
+            <h4>Suggest, then confirm</h4>
+            <p>It says exactly what it would change and waits for a yes. Nothing changes until the builder approves.</p>
+            <p class="ladder-example">"I can add a $1,800.00 adjustment to Framing. Add it?"</p>
+          </div>
+          <div>
+            <div class="ladder-step">Later</div>
+            <h4>Act with guardrails</h4>
+            <p>Once builders trust its suggestions, it can take on more of the work, like drafting a change order with markup and cost codes for review.</p>
+            <p class="ladder-example">Open: what the confirm step looks like when the agent creates a record.</p>
+          </div>
+        </div>
+        <p>
+          The first step still has to be useful when it can't act. The
+          eval doc has a guardrail for that: asking "what would a change
+          order for the countertop overage need to cover?" must get an
+          answer, not a refusal just because the agent can't edit.
+        </p>
+        <blockquote class="study-quote">
+          "I like suggested next steps. That's exactly what I would do. I would go check my PO against it."
+          <cite>Billy, runs the financials at a design-build firm</cite>
+        </blockquote>
+        <p>
+          In the beta, 12 of 128 messages asked for a file or an action.
+          Every builder who wanted the agent to act also wanted to approve
+          it first. One framed it as "here's my plan, approve my plan or
+          not." That matched the market: JobTread's read only default and
+          Houzz showing the list before adding it.
+        </p>
+      </section>
+
+      <section id="pattern" class="study-section">
+        <h2>One pattern across three agents</h2>
+        <p>
+          Three teams were building chat agents at the same time: AI
+          Estimating, the budget assistant and AP. A builder who uses two
+          of them shouldn't have to learn two chats, and the plan is for
+          them to merge into one app agent with skills. So I met regularly
+          with the Estimating and AP designers to agree on a common chat
+          before the differences hardened.
+        </p>
+        <p>
+          I put our chats side by side, component by component, and noted
+          where they differed and where they already matched. From that I
+          drew a lo-fi common chat covering every state: new chat, working,
+          answer, clarifying questions, errors, history.
+        </p>
+        <div class="study-image study-image-wide">
+          <img src="./images/common-chat-lofi.jpg" alt="Lo-fi wireframes of a common agent chat in seven states: new chat, working, answer, other states, chat history, all chats and error messages, with sticky notes" loading="lazy" />
+          <p class="study-caption">The common agent chat, lo-fi. Green notes are what all three teams agreed. Yellow are open questions. Click to zoom in.</p>
+        </div>
+        <div class="study-callout decision">
+          <h4>Agreed across all three agents</h4>
+          <ul class="study-list">
+            <li>One shared prompt box, with a mic and a Send button that turns into Stop.</li>
+            <li>The sparkle icon marks the entry button only, never the inside of the chat.</li>
+            <li>A Beta tag next to the agent name.</li>
+            <li>New chat, history and close in the same order at the top of every panel.</li>
+            <li>The same working steps that fold into "Checked in N steps" under the answer.</li>
+            <li>The same thumbs up and down, with the same reasons.</li>
+            <li>The elapsed timer is all or nothing: every agent gets it or none does.</li>
+          </ul>
+        </div>
+
+        <h3 class="study-subhead">A component library engineers could build from</h3>
+        <p>
+          To keep the agreement from drifting in code, I built a component
+          library for the assistant. Every part of the chat shows how it's
+          built in our product today next to the shared target, with the
+          rules for using it. Each part is marked Keep (reuse our
+          component), Swap (use the shared one) or Compose (build from
+          shared parts).
+        </p>
+        <div class="study-image-pair">
+          <figure class="study-image proto-shot">
+            <img src="./images/library-chat-panel.jpg" alt="Component library page for the chat panel: description, Keep BT tag, and a live demo of the panel docked beside a budget" loading="lazy" />
+            <figcaption>The chat panel page: what it does, how it's built today, and a working demo.</figcaption>
+          </figure>
+          <figure class="study-image proto-shot">
+            <img src="./images/library-queue.jpg" alt="Component library page for the question queue, showing questions waiting under an Up next label" loading="lazy" />
+            <figcaption>The question queue, added after builders lost questions by typing too fast.</figcaption>
+          </figure>
+        </div>
+        <p>
+          A few rules from it I'd keep on any AI surface: the sparkle marks
+          AI and nothing else does, show the real step the agent is on and
+          never invent steps, a thumbs down saves at once and only then asks
+          why, and say over or under in words, never with color alone.
+        </p>
+      </section>
+
+      <section id="testing" class="study-section">
+        <h2>Testing it</h2>
+
+        <h3 class="study-subhead">Break the app</h3>
+        <p>
+          Before builders saw it, my team spent a session trying to break
+          the assistant on December 1. We logged 26 issues with a
+          screenshot, a priority and a ticket each.
+        </p>
+        <div class="study-grid-2">
+          <div>
+            <p><strong>What we found</strong></p>
+            <ul class="study-list">
+              <li>No way to stop a long answer, and leaving the page lost it</li>
+              <li>Wordy replies full of AI and system language</li>
+              <li>Rounded money that didn't match the page</li>
+              <li>Suggested follow-ups for things it then refused to do</li>
+              <li>It couldn't find a job by name</li>
+            </ul>
+          </div>
+          <div>
+            <p><strong>What changed</strong></p>
+            <ul class="study-list">
+              <li>A Stop button and an elapsed timer</li>
+              <li>Builder language, per the voice guide</li>
+              <li>Two decimals everywhere, matching the page</li>
+              <li>At most one follow-up, and only a strong one</li>
+              <li>Unanswerable questions logged for the team to review</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="study-subhead">Finding builders who'd actually use it</h3>
+        <p>
+          The first wave came from builders already testing a faster
+          budget, people who'd asked us for AI or API access, and builders
+          already running AI on their own data. To reach typical budget
+          users too, I built an outreach list from usage data.
+        </p>
+        <div class="funnel">
+          <div><span class="funnel-n">1,976</span> builders opened the budget on 8 or more days since November 1 and also entered bills, POs and invoices in the last 90 days</div>
+          <div><span class="funnel-n">52</span> picked by heavier use, split evenly across open book, fixed price and both, with a named contact who'd logged in recently</div>
+          <div><span class="funnel-n">31</span> invites sent, each saying plainly that some answers may be wrong</div>
+          <div><span class="funnel-n">8</span> sessions held, with 12 people</div>
+        </div>
+        <p>
+          Each session was 30 minutes on the builder's own budget data in a
+          test environment, mostly live testing. Builders kept access for
+          about a week afterward. Two came back on their own, one the next
+          morning to check for double invoicing.
+        </p>
+        <p class="study-footnote">
+          The early sessions skewed toward builders who already use AI on
+          their budget. Five of eight did. Patterns may not hold for
+          builders who don't.
+        </p>
+      </section>
+
+      <section id="builders" class="study-section">
+        <h2>What builders told us</h2>
+        <div class="study-image study-image-wide">
+          <img src="./images/beta-insights-board.jpg" alt="FigJam synthesis board: capabilities down the left, with columns for current signals, open questions, how to target and build principles" loading="lazy" />
+          <p class="study-caption">Synthesis by capability: what we heard, what's still open, and how we'd target it. Click to zoom in.</p>
+        </div>
+
+        <div class="themes">
+          <div class="theme">
+            <h3>1. Builders use it to audit their own data entry</h3>
+            <p>7 of 8 testers went looking for their own mistakes: miscoded bills, duplicates, bills not linked to POs. A quarter of all questions were checks like this, and it found real errors, including $56,091.49 of bills with no PO.</p>
+            <blockquote class="study-quote">"If these are the only things that we don't have POs for out of our 140 cost codes, that's pretty ding dang good." <cite>Tish, budgets and accruals lead</cite></blockquote>
+            <p class="theme-change"><strong>What changed:</strong> data cleanup became its own capability, the starter questions now include "Which cost codes don't have POs yet?", and the eval set gained cases from these prompts.</p>
+          </div>
+          <div class="theme">
+            <h3>2. Losing the conversation breaks trust faster than a wrong number</h3>
+            <p>In three sessions the chat disappeared: a quick follow-up replaced the first answer, or opening a PO ended the chat.</p>
+            <blockquote class="study-quote">"My prompt is gone, my conversation's done." <cite>Robert, site superintendent</cite></blockquote>
+            <p class="theme-change"><strong>What changed:</strong> questions typed while it's answering now wait in a queue, the last chat reopens when you come back, and records open beside the chat instead of replacing it.</p>
+          </div>
+          <div class="theme">
+            <h3>3. Show the work so it can be checked in one click</h3>
+            <p>Every builder checked answers against the page or their own spreadsheet. The numbers held up, but builders couldn't always tell what a figure was.</p>
+            <blockquote class="study-quote">"Is that a bill or is that what's budgeted?" <cite>Harley, admin at a remodel and custom builder</cite></blockquote>
+            <p class="theme-change"><strong>What changed:</strong> every number names its column and source, and cited cost codes and records are links.</p>
+          </div>
+          <div class="theme">
+            <h3>4. Answering is step one. Builders want the next step, with their approval</h3>
+            <p>12 of 128 messages asked for an export or an action. Nobody wanted it to act without checking with them first.</p>
+            <blockquote class="study-quote">"That's pretty nice. Now I'll go check it." <cite>Billy, runs the financials at a design-build firm</cite></blockquote>
+            <p class="theme-change"><strong>What changed:</strong> read only for this release with suggested next steps, and suggest-then-confirm set as the next release.</p>
+          </div>
+          <div class="theme">
+            <h3>5. Say plainly what it can't see</h3>
+            <p>15 questions couldn't be answered: schedule status, labor hours, daily logs, deposits, unit costs. Generic refusals and inconsistent limits hurt more than the gap itself.</p>
+            <blockquote class="study-quote">"It answers exactly what you ask it. It does not infer meaning very well." <cite>Erich, owner of an infill builder</cite></blockquote>
+            <p class="theme-change"><strong>What changed:</strong> the agent states the scope it used, never says "I can't" for something it can do, and offers the closest thing when it can't.</p>
+          </div>
+          <div class="theme">
+            <h3>6. The budget is live, but the questions are about time</h3>
+            <p>Builders want to know how a number changed across months. Today's budget only shows now, so some snapshot it by hand every month.</p>
+            <p class="theme-change"><strong>What changed:</strong> cost code history is available to the agent, and budget versioning is logged as a data platform gap, not an agent feature.</p>
+          </div>
+          <div class="theme">
+            <h3>7. Owners want the whole company, not one job</h3>
+            <p>The agent sees one job at a time. The people deciding whether to keep using it run dozens.</p>
+            <blockquote class="study-quote">"There is not as much value in one module as there is having an overarching hierarchical AI." <cite>Gage, runs job costing for a family company</cite></blockquote>
+            <p class="theme-change"><strong>What changed:</strong> raised to the unified agent effort, with the missing data (square footage, plan names, bid history) logged.</p>
+          </div>
+          <div class="theme">
+            <h3>8. Who reads the answer changes its shape</h3>
+            <p>Internal answers can be a narrative. Anything for a client, a bank or a finance team needs a clean list or an export.</p>
+            <p class="theme-change"><strong>What changed:</strong> summary first, then detail, and a list when a list is asked for. Export is an open question.</p>
+          </div>
+        </div>
+
+        <h3 class="study-subhead">The builders</h3>
+        <div class="profiles">
+          <div class="profile">
+            <h4>Will</h4>
+            <p class="profile-role">Estimating and purchasing · luxury custom homes · mostly open book</p>
+            <p>Checks the budget weekly as an internal audit of every invoice. Uses Claude to explain budget changes to homeowners. Wanted historical costs to price new jobs faster.</p>
+            <p class="profile-quote">"I think it's almost there."</p>
+          </div>
+          <div class="profile">
+            <h4>Tish, Jamie and Leland</h4>
+            <p class="profile-role">Accruals lead, process owner, data lead · spec and custom homes · both</p>
+            <p>In the budget daily. Projected cost didn't feel trustworthy, so they rebuild it elsewhere. The data cleanup questions got the best reaction of any session.</p>
+            <p class="profile-quote">Asked when they'd use it: "Yesterday."</p>
+          </div>
+          <div class="profile">
+            <h4>Erich, Dave and Robert</h4>
+            <p class="profile-role">Owner, PM, superintendent · infill custom and spec homes · mostly open book</p>
+            <p>The budget is their hub, but lately they'd been exporting it to AI. Found it accurate but literal, and wanted saved definitions and sources beside the chat.</p>
+            <p class="profile-quote">"I would approach it less like AI then and more like just a query tool."</p>
+          </div>
+          <div class="profile">
+            <h4>Billy</h4>
+            <p class="profile-role">Runs financials · design-build firm · open book</p>
+            <p>Asked ten questions. All nine we graded were correct. Wants the why for each line, links to the bills, and actions only after he confirms.</p>
+            <p class="profile-quote">"I am looking for errors in the budget because it has to be right."</p>
+          </div>
+          <div class="profile">
+            <h4>Tanya</h4>
+            <p class="profile-role">Owner · new homes and renovations · fixed price</p>
+            <p>Reviews every line monthly to protect margin. Loved the suggested next steps and came back the next morning. The agent missed pending change orders she then found herself.</p>
+            <p class="profile-quote">"It's reviewing the invoices. That's pretty cool!"</p>
+          </div>
+          <div class="profile">
+            <h4>Gage</h4>
+            <p class="profile-role">Runs job costing · 300 to 400 projects a season · fixed price</p>
+            <p>Numbers matched his spreadsheet. Estimates his team spends upwards of 40 admin hours a week checking data by hand, and wants the agent across every module.</p>
+            <p class="profile-quote">"I love AI."</p>
+          </div>
+          <div class="profile">
+            <h4>Colby</h4>
+            <p class="profile-role">Head of preconstruction · production builder · fixed price</p>
+            <p>Most useful view: costs over budget that weren't marked as variance. Wants a closeout report and the agent to propose fixes he approves.</p>
+            <p class="profile-quote">"I like being able to look at this and decipher which ones weren't marked as variance."</p>
+          </div>
+          <div class="profile">
+            <h4>Harley</h4>
+            <p class="profile-role">Admin · remodel and custom builder · open book</p>
+            <p>Found real issues, like time clock costs with no budget line, but couldn't always tell a bill from a budget figure. Didn't notice the assistant button at first.</p>
+            <p class="profile-quote">"Okay, so it does pull it up there."</p>
+          </div>
+        </div>
+        <p class="study-footnote">First names only. Companies described generally.</p>
+      </section>
+
+      <section id="measuring" class="study-section">
+        <h2>Measuring it</h2>
+        <p>
+          Every reply the agent gives ends with a status: answered, needs
+          clarification, can't answer yet, off topic, or error. I built a
+          Databricks dashboard on top of the agent's traces so the team can
+          see what builders ask, which questions it can't answer, and where
+          they get frustrated. A daily job labels each question with a
+          topic and a frustration flag, and filters split builders from
+          internal testing and fixed price from open book.
+        </p>
+        <p>
+          After launch this is how we'll decide what the agent learns
+          next: if builders keep asking a question it can't answer, that's
+          the next thing to build, and the dashboard shows why it failed.
+        </p>
+        <div class="q2i-chart-block">
+          <h4>What beta builders asked, by theme</h4>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-label">Where am I over or under, and why</span><span class="bar"><span style="width:100%"></span></span><span class="bar-n">35</span></div>
+            <div class="bar-row"><span class="bar-label">Is my data entered correctly</span><span class="bar"><span style="width:94%"></span></span><span class="bar-n">33</span></div>
+            <div class="bar-row"><span class="bar-label">Why did the budget change</span><span class="bar"><span style="width:57%"></span></span><span class="bar-n">20</span></div>
+            <div class="bar-row"><span class="bar-label">Do this for me, or give me a file</span><span class="bar"><span style="width:34%"></span></span><span class="bar-n">12</span></div>
+            <div class="bar-row"><span class="bar-label">What is labor costing me</span><span class="bar"><span style="width:26%"></span></span><span class="bar-n">9</span></div>
+            <div class="bar-row"><span class="bar-label">Have I billed enough to cover costs</span><span class="bar"><span style="width:23%"></span></span><span class="bar-n">8</span></div>
+            <div class="bar-row"><span class="bar-label">Compare across jobs or over time</span><span class="bar"><span style="width:14%"></span></span><span class="bar-n">5</span></div>
+          </div>
+          <p class="q2i-chart-note">122 of 128 messages from 8 builders, December 7 to 17. The other 6 were people testing the agent ("What AI model are you?"). Of all 128, 102 got an answer, 15 couldn't be answered, 7 were off topic and 3 got no reply.</p>
+        </div>
+        <p>
+          The questions it couldn't answer are just as useful. A few, as
+          typed:
+        </p>
         <ul class="study-list">
-          <li><strong>Show the math, every time.</strong> "How it's calculated" posts the question and replies with formula cards, because trust was the top concern and showing the math was the line I held in the workshop.</li>
-          <li><strong>Highlight the grid.</strong> Answers mark the exact cells they used, so a builder can check the agent against the page they already know.</li>
-          <li><strong>One job at a time.</strong> The job picker is the single source of truth for scope. I built an all-jobs table and then deleted it, because the product has no all-jobs budget and the agent is capped at five jobs.</li>
-          <li><strong>No predictions presented as fact.</strong> The footer reads "Agent is powered by AI. Verify any generated numbers and data." following Buildertrend's AI design guide.</li>
-          <li><strong>Feedback built in.</strong> Thumbs up and down, copy, stop and retry when an answer runs long, and voice input for builders on site.</li>
-          <li><strong>Open book parity.</strong> The open book view gets the same insights, tappable figures and answers, framed around client price.</li>
+          <li>"can you create a change order that includes these items?"</li>
+          <li>"Can you tell me what my average framing cost is across all open, closed and warranty jobs"</li>
+          <li>"how has labor spend changed on this job over the past 6 months?"</li>
+          <li>"can you list out the things you can do for me?"</li>
+        </ul>
+        <p>
+          From the beta I built a starter set of 20 eval cases from real
+          prompts, replayed against the exact budget saved with each trace.
+          Each case is graded on correct figures to the cent, the right
+          scope, honest limits, consistency, holding context, fitting the
+          use, and always replying. It feeds the team's goal for next
+          quarter: budget answers that are right 90% of the time.
+        </p>
+      </section>
+
+      <section id="shipped" class="study-section">
+        <h2>What's in the beta</h2>
+        <ul class="study-list">
+          <li><strong>A docked panel beside the budget</strong> that builders can resize, with a Beta tag, new chat and chat history grouped by day.</li>
+          <li><strong>A shared prompt box</strong> with voice input, and Send that turns into Stop.</li>
+          <li><strong>A question queue</strong>, so questions typed while it answers wait their turn instead of disappearing.</li>
+          <li><strong>The real working step</strong> and an elapsed timer, folded into "Checked in N steps" when done.</li>
+          <li><strong>Answers with sources</strong>: cited cost codes as links, "How it's calculated" for percentages, and suggested next steps.</li>
+          <li><strong>Thumbs up and down on every reply</strong>, with reasons on a thumbs down, feeding a team dashboard.</li>
+          <li><strong>Honest dead ends</strong>: off-topic questions get starter questions back instead of a generic refusal.</li>
         </ul>
       </section>
 
       <section id="next" class="study-section">
-        <h2>What's next, and what this isn't claiming</h2>
-        <p>
-          The honest state of it: the evidence shows builders want
-          these answers. It doesn't yet show they want them from an
-          agent. Five builders using outside AI is the strongest direct
-          signal, and the feedback I read is unprompted, so silence on a
-          job isn't proof nobody wants it.
-        </p>
+        <h2>What's next</h2>
         <ul class="study-list">
-          <li><strong>Put the prototype in front of builders.</strong> The goal is sessions within a month, using the survey's opt-in list to recruit.</li>
-          <li><strong>Settle the definitions.</strong> Over budget, behind, worrisome and tied up each need one meaning the agent states out loud.</li>
-          <li><strong>Fix the eval gap first.</strong> The core "over budget" question needs a test before anything ships.</li>
-          <li><strong>Revisit the margin cut.</strong> 52 direct asks is a strong case for bringing it back.</li>
-          <li><strong>History.</strong> "What changed" depends on a data spike that's still open.</li>
+          <li><strong>Make the assistant easier to find.</strong> Two of eight sessions didn't notice the button at first, and four people struggled to find chat history inside the panel. Builders can't use an agent they can't find. That's what I'm working on now.</li>
+          <li><strong>Suggest, then confirm.</strong> Design the approval step for the first actions: adjusting a projected cost, drafting a change order.</li>
+          <li><strong>Ship the grid connection.</strong> Highlighting rows, records beside the agent and the insight strip are designed and tested in the prototype.</li>
+          <li><strong>One agent.</strong> Keep the shared chat pattern with the Estimating and AP teams as the three agents merge into one app agent with a budget skill.</li>
+          <li><strong>History and the whole company.</strong> Both depend on data the budget doesn't keep yet.</li>
+        </ul>
+
+        <h3 class="study-subhead">What I learned designing an agent</h3>
+        <ul class="study-list">
+          <li><strong>Evals are design work.</strong> Writing the pass and fail answers was where most of the design decisions happened: what "over budget" means, what to say when it can't help, what it must never do.</li>
+          <li><strong>Design the behavior, not just the bubble.</strong> The hardest questions were about the page around the chat: when to highlight, where a record opens, whether the view can change.</li>
+          <li><strong>Trust breaks in small ways.</strong> Builders forgave a gap faster than a lost chat or a confident miss.</li>
+          <li><strong>Align early with the other agents.</strong> Agreeing on a common chat before each team shipped its own saved us from three versions of the same thing.</li>
         </ul>
         <p class="study-footnote">
-          Counts come from keyword matching plus a hand read and could
-          be off by a third in either direction. The Gong split comes
-          from one hand-coded sample. Competitor capabilities are vendor
-          claims.
+          EnjoyHQ counts come from keyword matching plus a hand read and
+          could be off by a third in either direction. The Gong split comes
+          from one hand-coded sample. Beta numbers come from 8 sessions in
+          test environments, weighted toward builders who already use AI.
         </p>
       </section>
     </article>
@@ -590,8 +1092,53 @@
     <style>
       .study-image img { cursor: zoom-in; }
       .proto-shot img { border: 1px solid var(--border); border-radius: 10px; }
+      .narrow-shot img { max-width: 360px; display: block; margin: 0 auto; }
+      .study-list.numbered { counter-reset: n; }
+      .study-list.numbered li { counter-increment: n; padding-left: 32px; }
+      .study-list.numbered li::before { content: counter(n); background: none; width: auto; height: auto; top: 0; color: var(--accent); font-weight: 600; border-radius: 0; }
+      .timeline { list-style: none; padding: 0; margin: 24px 0 8px; border-left: 2px solid var(--border); }
+      .timeline li { position: relative; padding: 0 0 20px 28px; }
+      .timeline li::before { content: ""; position: absolute; left: -6px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+      .timeline li:last-child::before { background: #fff; border: 2px solid var(--accent); width: 6px; height: 6px; }
+      .tl-when { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 2px; }
+      .agency-ladder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 28px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+      .agency-ladder > div { padding: 24px 24px 24px 0; }
+      .agency-ladder > div + div { padding-left: 24px; border-left: 1px solid var(--border); }
+      .agency-ladder h4 { font-size: 17px; font-weight: 600; margin: 4px 0 8px; }
+      .agency-ladder p { font-size: 15px; margin-bottom: 12px; }
+      .ladder-step { font-size: 13px; color: var(--accent); font-weight: 600; }
+      .ladder-example { color: var(--text-muted); font-style: italic; }
+      .funnel { margin: 24px 0; border-top: 1px solid var(--border); }
+      .funnel > div { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+      .funnel-n { font-size: 24px; font-weight: 600; color: var(--text); }
+      .themes { margin-top: 32px; }
+      .theme { padding: 28px 0; border-top: 1px solid var(--border); }
+      .theme h3 { font-size: 19px; font-weight: 600; margin-bottom: 10px; }
+      .theme .study-quote { margin: 16px 0; }
+      .theme-change { font-size: 15px; color: var(--text-muted); margin-bottom: 0; }
+      .theme-change strong { color: var(--text); }
+      .profiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 40px; margin-top: 16px; }
+      .profile { padding: 20px 0; border-top: 1px solid var(--border); }
+      .profile h4 { font-size: 17px; font-weight: 600; margin-bottom: 2px; }
+      .profile-role { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
+      .profile p { font-size: 15px; margin-bottom: 8px; }
+      .profile-quote { font-style: italic; }
+      .bars { display: grid; gap: 10px; margin: 12px 0 4px; }
+      .bar-row { display: grid; grid-template-columns: minmax(150px, 280px) 1fr 32px; gap: 12px; align-items: center; font-size: 14px; }
+      .bar { height: 14px; background: #f2f3f5; border-radius: 3px; overflow: hidden; }
+      .bar span { display: block; height: 100%; background: var(--accent); }
+      .bar-n { text-align: right; font-weight: 600; }
       .proto-embed { position: relative; width: 100%; aspect-ratio: 1440 / 900; margin: 32px 0 12px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; }
       .proto-embed iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; }
+      @media (max-width: 720px) {
+        .agency-ladder { grid-template-columns: 1fr; }
+        .agency-ladder > div, .agency-ladder > div + div { padding: 20px 0; border-left: 0; }
+        .agency-ladder > div + div { border-top: 1px solid var(--border); }
+        .profiles { grid-template-columns: 1fr; }
+        .bar-row { grid-template-columns: 1fr 32px; }
+        .bar-row .bar { grid-column: 1 / -1; grid-row: 2; }
+        .funnel > div { grid-template-columns: 72px 1fr; }
+      }
       .zoom-viewer { position: fixed; inset: 0; z-index: 1000; background: #14171c; }
       .zoom-viewer[hidden] { display: none; }
       .zoom-stage { position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: none; }
@@ -602,12 +1149,12 @@
       .zoom-bar button:hover { background: #e4e6ea; }
     </style>
     <script>
-  (function () {
-          var wrap = document.querySelector('.proto-embed'); if (!wrap) return;
-          var f = wrap.querySelector('iframe');
-          function size() { f.style.transform = 'scale(' + (wrap.clientWidth / 1440) + ')'; }
-          size(); window.addEventListener('resize', size);
-        })();
+      (function () {
+        var wrap = document.querySelector('.proto-embed'); if (!wrap) return;
+        var f = wrap.querySelector('iframe');
+        function size() { f.style.transform = 'scale(' + (wrap.clientWidth / 1440) + ')'; }
+        size(); window.addEventListener('resize', size);
+      })();
       (function () {
         var v = document.getElementById('zoom-viewer'), stage = v.querySelector('.zoom-stage'), img = stage.querySelector('img');
         var s = 1, fit = 1, x = 0, y = 0, drag = null, pts = new Map(), pinch = null, moved = false;

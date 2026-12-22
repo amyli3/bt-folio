@@ -20,13 +20,14 @@
         <a href="#ideal">Ideal flow</a>
         <a href="#autofill">Autofill</a>
         <a href="#decisions">Decisions</a>
+        <a href="#q4">Q4</a>
         <a href="#reflection">Reflection</a>
       </div>
     </nav>
 
     <article class="study">
       <header class="study-hero">
-        <div class="study-eyebrow">Buildertrend · Ship of Theseus · Q3 2026</div>
+        <div class="study-eyebrow">Buildertrend · Ship of Theseus · Q3 to Q4 2026</div>
         <h1>Invoice Adoption Discovery</h1>
         <p class="study-lede">
           Progress invoices went GA in December, but plenty of builders
@@ -49,7 +50,7 @@
           </div>
           <div>
             <dt>Status</dt>
-            <dd>Round 1 and Round 2 complete · Synthesis informing the next invoicing work</dd>
+            <dd>Two rounds complete · Payment schedule shipped, autofill paused · Paused in November 2026 for the budget assistant</dd>
           </div>
         </dl>
       </header>
@@ -535,6 +536,10 @@
 
       <section id="problems" class="study-section">
         <h2>Two problems, and the answers we picked</h2>
+        <figure class="study-image">
+          <img src="./images/two-problems.jpg" alt="Synthesis card: research led to two problems, an unclear path and too many steps, each with its causes and the answer we picked" loading="lazy" />
+          <figcaption class="study-caption">The synthesis on the team board. Click to zoom in.</figcaption>
+        </figure>
         <p>
           The highlighted branches collapse into two problems: an
           unclear path to the invoice, and too many steps once you're
@@ -925,14 +930,87 @@
         </div>
       </section>
 
-      <section id="next" class="study-section">
-        <h2>What's next</h2>
+      <section id="q4" class="study-section">
+        <h2>What happened in Q4</h2>
+        <p>
+          The two answers went out in Q4. One worked as planned. The
+          other taught us something we hadn't asked.
+        </p>
         <ul class="study-list">
-          <li><strong>Prototype builder-controlled disclosure</strong> on the client invoice and test it with the builders who raised Theme A.</li>
-          <li><strong>Learn from the payment schedule launch.</strong> Check whether discovery rises as expected and whether presentation is where it stalls.</li>
-          <li><strong>Follow up on autofill</strong> with interviews about how builders reconcile, exclude and present costs.</li>
-          <li><strong>Scope edit-after-sync</strong>: when a synced invoice can safely be recalled, and what has to be true in accounting first.</li>
-          <li><strong>Keep the adoption question running</strong> with builders who invoice outside Buildertrend, including the owner where it isn't the same person.</li>
+          <li>
+            <strong>Payment schedule after send to budget shipped.</strong>
+            By late October it was on for every builder, so the path
+            from budget to invoice no longer depends on setting up a
+            schedule before the estimate is locked.
+          </li>
+          <li>
+            <strong>Autofill went to a pilot and we paused it.</strong>
+            Ten open-book builders tried it. They didn't trust what it
+            pulled in, and they wanted the invoice itself fixed before
+            more of it filled in on its own. Filling an invoice faster
+            doesn't help if the builder still has to check every line
+            and rebuild it for the client.
+          </li>
+        </ul>
+
+        <h3 class="study-subhead">The trust problem behind the pause</h3>
+        <p>
+          We went back to the open-book interviews and framed what
+          sat under the pause as four problems, each with a problem
+          statement, what we heard, how we'd know it was solved, and
+          a vision line:
+        </p>
+        <ul class="study-list">
+          <li><strong>Reconciliation.</strong> Builders prove the invoice is right by hand before sending it, often by building it twice, once in each system.</li>
+          <li><strong>Detail and context.</strong> Vendor, date, employee and notes are all visible when a builder picks costs, then disappear on the invoice line.</li>
+          <li><strong>Spent versus earned.</strong> Markup is spread across every line, so a client can't match a line to its receipt or see the builder's fee in one place.</li>
+          <li><strong>Markup sync.</strong> QuickBooks receives marked-up amounts that match no bill, so profit can't be reported on its own.</li>
+        </ul>
+        <figure class="study-image">
+          <img src="./images/openbook-detail-framing.jpg" alt="Framing board for detail and context: the problem statement, four patterns from builder interviews with quotes, what builders want, the success measure and the vision" loading="lazy" />
+          <figcaption class="study-caption">One of the four framings. "Builders don't want more detail or less detail. They want control over detail while preserving context." Click to zoom in.</figcaption>
+        </figure>
+
+        <h3 class="study-subhead">Concepts to test with lapsed builders</h3>
+        <p>
+          Each problem got a "what if" concept shown next to what
+          builders do today, with the questions we'd ask on the call.
+          We aimed them at lapsed open-book builders who still sync
+          costs to QuickBooks but stopped invoicing from Buildertrend.
+        </p>
+        <figure class="study-image study-image-wide">
+          <img src="./images/concept-sync-check.jpg" alt="Concept: Buildertrend checks the invoice against QuickBooks before sending, flags a labor rate mismatch and a bill missing from Buildertrend" loading="lazy" />
+          <figcaption class="study-caption">Reconciliation concept: check the invoice against QuickBooks before it goes out, and flag what doesn't match. Click to zoom in.</figcaption>
+        </figure>
+        <figure class="study-image study-image-wide">
+          <img src="./images/concept-markup-sync.jpg" alt="Concept: syncing each cost to QuickBooks at its billed amount, with markup as a separate Builder Fee item" loading="lazy" />
+          <figcaption class="study-caption">Markup sync concept: each cost lands in QuickBooks exactly as billed, and markup becomes its own item. Click to zoom in.</figcaption>
+        </figure>
+        <p>
+          We set the decision rule before any calls, so we couldn't
+          talk ourselves into a result. If 6 or more of 8 builders
+          named a main reason inside the four areas, we'd commit to
+          them. From 3 to 5, we'd commit to the top areas plus the
+          largest new theme. At 2 or fewer, we'd rescope.
+        </p>
+        <div class="study-callout">
+          <h4>Where it stopped</h4>
+          <p style="margin-bottom:0;">
+            The study got one call in before the team moved to the
+            budget assistant in November, so the rule never got a real
+            test. The presentation pieces went ahead anyway, because
+            their evidence came from earlier rounds. That work, and
+            what shipped, is in <a href="../invoice-presentation/">Invoice
+            Presentation</a>. The agent work is in
+            <a href="../budget-ai/">Budget Assistant</a>.
+          </p>
+        </div>
+
+        <h3 class="study-subhead">What I'd pick up first</h3>
+        <ul class="study-list">
+          <li><strong>Run the win-back calls</strong> against the rule as written. The concepts and the interview guide are ready.</li>
+          <li><strong>Finish the presentation settings</strong> that were already in development: the customize rail and the open-book price breakdown.</li>
+          <li><strong>Scope edit after sync</strong>: when a synced invoice can safely be recalled, and what has to be true in accounting first.</li>
         </ul>
       </section>
 
@@ -965,5 +1043,73 @@
       <p>Designed by Amy Li · Buildertrend</p>
       <p><a href="../../">← Back to all work</a></p>
     </footer>
+    <div class="zoom-viewer" id="zoom-viewer" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+      <div class="zoom-stage"><img alt="" /></div>
+      <div class="zoom-bar">
+        <button type="button" data-z="out" aria-label="Zoom out">&minus;</button>
+        <button type="button" data-z="fit">Fit</button>
+        <button type="button" data-z="in" aria-label="Zoom in">+</button>
+        <button type="button" data-z="close" aria-label="Close">Close</button>
+      </div>
+    </div>
+    <style>
+      .study-image img { cursor: zoom-in; }
+      .proto-shot img { border: 1px solid var(--border); border-radius: 10px; }
+      .zoom-viewer { position: fixed; inset: 0; z-index: 1000; background: #14171c; }
+      .zoom-viewer[hidden] { display: none; }
+      .zoom-stage { position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: none; }
+      .zoom-stage.dragging { cursor: grabbing; }
+      .zoom-stage img { position: absolute; top: 0; left: 0; transform-origin: 0 0; max-width: none; user-select: none; -webkit-user-drag: none; border: 0; border-radius: 0; }
+      .zoom-bar { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; background: #fff; border-radius: 999px; padding: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.3); }
+      .zoom-bar button { font: inherit; font-size: 14px; min-width: 40px; height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: #f2f3f5; color: #111; cursor: pointer; }
+      .zoom-bar button:hover { background: #e4e6ea; }
+    </style>
+    <script>
+      (function () {
+        var v = document.getElementById('zoom-viewer'), stage = v.querySelector('.zoom-stage'), img = stage.querySelector('img');
+        var s = 1, fit = 1, x = 0, y = 0, drag = null, pts = new Map(), pinch = null, moved = false;
+        function apply() { img.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')'; }
+        function doFit() {
+          var W = stage.clientWidth, H = stage.clientHeight - 70, w = img.naturalWidth, h = img.naturalHeight;
+          fit = Math.min(W / w, H / h, 1); s = fit; x = (W - w * s) / 2; y = (H - h * s) / 2 + 10; apply();
+        }
+        function zoomAt(f, cx, cy) {
+          var n = Math.min(Math.max(s * f, fit), Math.max(fit * 8, 1.5));
+          x = cx - (cx - x) * (n / s); y = cy - (cy - y) * (n / s); s = n; apply();
+        }
+        function open(src, alt) { img.onload = doFit; img.src = src; img.alt = alt || ''; v.hidden = false; document.body.style.overflow = 'hidden'; v.querySelector('[data-z=close]').focus(); }
+        function close() { v.hidden = true; document.body.style.overflow = ''; img.removeAttribute('src'); }
+        document.querySelectorAll('.study-image img').forEach(function (el) {
+          el.addEventListener('click', function () { open(el.currentSrc || el.src, el.alt); });
+        });
+        v.querySelector('.zoom-bar').addEventListener('click', function (e) {
+          var b = e.target.closest('button'); if (!b) return;
+          var cx = stage.clientWidth / 2, cy = stage.clientHeight / 2, z = b.dataset.z;
+          if (z === 'in') zoomAt(1.5, cx, cy); else if (z === 'out') zoomAt(1 / 1.5, cx, cy); else if (z === 'fit') doFit(); else close();
+        });
+        stage.addEventListener('wheel', function (e) { e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY); }, { passive: false });
+        stage.addEventListener('pointerdown', function (e) {
+          stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = false;
+          if (pts.size === 2) { var a = Array.from(pts.values()); pinch = { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) }; drag = null; }
+          else { drag = { x: e.clientX - x, y: e.clientY - y }; stage.classList.add('dragging'); }
+        });
+        stage.addEventListener('pointermove', function (e) {
+          if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (pinch && pts.size === 2) { var a = Array.from(pts.values()), d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); zoomAt(d / pinch.d, (a[0].x + a[1].x) / 2, (a[0].y + a[1].y) / 2); pinch.d = d; moved = true; }
+          else if (drag) { var nx = e.clientX - drag.x, ny = e.clientY - drag.y; if (Math.abs(nx - x) + Math.abs(ny - y) > 2) moved = true; x = nx; y = ny; apply(); }
+        });
+        function up(e) {
+          pts.delete(e.pointerId); stage.classList.remove('dragging');
+          if (pts.size < 2) pinch = null;
+          if (!pts.size) { if (!moved && drag && e.type === 'pointerup') { var r = img.getBoundingClientRect(), hit = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; if (!hit) close(); else zoomAt(s > fit * 1.01 ? fit / s : Math.max(2.5, 1 / s), e.clientX, e.clientY); } drag = null; }
+        }
+        stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+        document.addEventListener('keydown', function (e) {
+          if (v.hidden) return;
+          if (e.key === 'Escape') close(); else if (e.key === '+' || e.key === '=') zoomAt(1.5, stage.clientWidth / 2, stage.clientHeight / 2); else if (e.key === '-') zoomAt(1 / 1.5, stage.clientWidth / 2, stage.clientHeight / 2); else if (e.key === '0') doFit();
+        });
+        window.addEventListener('resize', function () { if (!v.hidden) doFit(); });
+      })();
+        </script>
   </body>
 </html>

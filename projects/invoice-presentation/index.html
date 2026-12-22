@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Invoice Presentation — Amy Li</title>
-    <meta name="description" content="Draft case study: why builders say the Buildertrend invoice isn't good enough to send, and the Q4 2026 plan to fix it." />
+    <meta name="description" content="Why builders said the Buildertrend invoice wasn't good enough to send, what we designed and shipped in Q4 2026, and how it fit with the roll up and roll down work." />
     <link rel="stylesheet" href="../../styles.css" />
   </head>
   <body class="case-study-page">
@@ -14,23 +14,25 @@
         <a href="#problem">Problem</a>
         <a href="#evidence">Evidence</a>
         <a href="#solutions">Solutions</a>
-        <a href="#prototype">Current state</a>
+        <a href="#design">Design</a>
+        <a href="#shipped">Shipped</a>
+        <a href="#rollup">Roll up</a>
         <a href="#scope">Scope</a>
       </div>
     </nav>
 
     <article class="study">
       <header class="study-hero">
-        <div class="study-eyebrow">Buildertrend · Ship of Theseus · Q4 2026 · Draft</div>
+        <div class="study-eyebrow">Buildertrend · Ship of Theseus · Q4 2026</div>
         <h1>Invoice Presentation</h1>
         <p class="study-lede">
-          Builders keep telling us the invoice Buildertrend generates
+          Builders kept telling us the invoice Buildertrend generates
           isn't good enough to send, so they rebuild it somewhere
-          else every month. This page is a draft: the case for
-          fixing it in Q4, built from research already on file. I'm
-          starting it now, before the evidence scatters across
-          tickets and calls, and will build it out as the work
-          actually ships.
+          else every month. In Q4 we made the case, designed the fix
+          as a set of small settings, and shipped the first ones.
+          Then the team moved to the budget assistant and the rest
+          paused. This page covers all four parts, plus how it fit
+          with another team's work on rolling up the invoice.
         </p>
         <dl class="study-meta">
           <div>
@@ -46,7 +48,7 @@
           </div>
           <div>
             <dt>Status</dt>
-            <dd>Draft · Recommended for Q4 2026, not yet built</dd>
+            <dd>Partly shipped · Paused in November 2026 for the budget assistant</dd>
           </div>
         </dl>
       </header>
@@ -263,30 +265,184 @@
         </p>
       </section>
 
-      <section id="prototype" class="study-section">
-        <h2>Current state</h2>
+      <section id="design" class="study-section">
+        <h2>What we designed</h2>
         <p>
-          Nothing from this recommendation has been built yet, so
-          there's no prototype for the Q4 solutions. What's linked
-          below is today's shipped client invoice preview, the
-          surface any grouping or fee-subtotal work would extend.
-          "Customize display" is the closest existing control to
-          what builders are asking for, and it stops well short of
-          it.
+          We split the four gaps into small settings that could each
+          ship on their own, and gave them one home. Every design went
+          on the team board with the problem, what builders said and a
+          working prototype before it went to engineering.
         </p>
-        <div class="study-image">
-          <img src="./images/current-state.png" alt="The current client invoice preview, showing Group line items by estimate, cost code, or all line items, and a Columns shown picker with Items, Tax, Unit cost, Quantity, Client price, and Markup amount" onerror="this.closest('.study-image').style.display='none'" />
-          <p class="study-caption">Today's "Display to client" panel: grouping and column toggles exist, but nothing here lets a builder show a fee subtotal or keep descriptions when lines are combined.</p>
+        <figure class="study-image study-image-wide proto-shot">
+          <img src="./images/design-customize-drawer.jpg" alt="Invoice client preview with a Customize invoice rail on the left holding Recipient, Display to client, Price breakdown, General information and Layout, and the invoice grouped by estimate on the right" loading="lazy" />
+          <figcaption class="study-caption">Customize moves from the top of the invoice into a left rail, so the builder sees the whole page change as they edit. Click to zoom in.</figcaption>
+        </figure>
+        <p>
+          The old controls sat above the invoice and pushed half of it
+          out of view. No builder named that as a problem, but every
+          new setting would have made it worse, so the rail came
+          first.
+        </p>
+
+        <h3 class="study-subhead">Hide cost codes</h3>
+        <p>
+          Cost codes are how the builder runs the job, not how the
+          client reads the bill. "2100 - Framing" means nothing to a
+          homeowner. With cost codes off, the client sees the item
+          and its price.
+        </p>
+        <figure class="study-image proto-shot">
+          <img src="./images/design-hide-cost-codes.jpg" alt="Three versions of the same invoice rows: cost code shown under each item, cost code hidden, and cost code hidden on a line with no title, which shows two dashes" loading="lazy" />
+          <figcaption class="study-caption">Cost code on, off, and off on a line with no title. Click to zoom in.</figcaption>
+        </figure>
+
+        <h3 class="study-subhead">Price breakdown on open book</h3>
+        <p>
+          Open-book clients saw a total but not the builder's fee
+          inside it, so the invoice didn't match the proposal they
+          signed. "Show markup once at the bottom" came up from three
+          builders on their own. Markup amount splits the subtotal
+          into builder cost and markup. Tax breakdown lists each
+          taxing agency, which Canadian builders need on the invoice.
+          Each one turns on or off by itself, and fixed price never
+          shows markup.
+        </p>
+        <figure class="study-image proto-shot">
+          <img src="./images/design-price-breakdown.jpg" alt="Invoice footer in four states: markup and tax breakdown both on, markup off, tax breakdown off, and both off showing only the total price" loading="lazy" />
+          <figcaption class="study-caption">The footer in all four combinations. Click to zoom in.</figcaption>
+        </figure>
+
+        <h3 class="study-subhead">Group by, per contract type</h3>
+        <p>
+          Fixed-price clients approved a proposal organized by the
+          builder's groups, then got an invoice organized by our cost
+          codes. Open-book clients pay for actual costs, so what they
+          need to see is where each cost came from. Same control,
+          different first choice.
+        </p>
+        <div class="study-image-pair">
+          <figure class="study-image proto-shot">
+            <img src="./images/design-group-by-estimate.jpg" alt="Fixed price invoice grouped by estimate: Permits and fees, Structure, Finishes, each with a group total" loading="lazy" />
+            <figcaption>Fixed price: lines sit under the groups from the approved estimate.</figcaption>
+          </figure>
+          <figure class="study-image proto-shot">
+            <img src="./images/design-group-by-cost-source.jpg" alt="Open book invoice grouped by cost source: Bills, Time clock, Selections, Change orders, each with a total" loading="lazy" />
+            <figcaption>Open book: lines sit under bills, time clock, selections and change orders.</figcaption>
+          </figure>
         </div>
-        <div class="study-iframe-wrap">
-          <iframe
-            src="https://bt-invoice.vercel.app/?page=client-preview-invoice"
-            title="Current client invoice preview"
-            loading="lazy"
-          ></iframe>
-        </div>
+        <p>
+          One call I made along the way: change orders show on
+          fixed-price invoices, rolled up by default, and not on
+          open-book ones. Every builder who raised change orders billed
+          fixed price or progress, and open-book builders only ever
+          asked for materials and labor.
+        </p>
+
+        <h3 class="study-subhead">Where the settings came from</h3>
+        <p>
+          Before narrowing to settings, we put four "what if"
+          concepts in front of open-book builders: a check against
+          QuickBooks before sending, line detail the builder controls,
+          markup shown once at the bottom, and markup synced to
+          QuickBooks as its own item. The two about what the client
+          sees became the settings above. The two about sync depended
+          on the accounting service migration, so they waited.
+        </p>
+        <figure class="study-image study-image-wide proto-shot">
+          <img src="./images/concept-detail-steps.jpg" alt="Three-step concept: group the invoice by source, choose how much detail each group shows, and the client portal result with vendor and bill number on materials and labor as one line" loading="lazy" />
+          <figcaption class="study-caption">Concept: every line keeps its vendor, bill and notes, and the builder picks how much the client sees per group. Click to zoom in.</figcaption>
+        </figure>
         <p class="study-footnote">
-          Open prototype in new tab: <a href="https://bt-invoice.vercel.app/?page=client-preview-invoice" target="_blank" rel="noopener">bt-invoice.vercel.app/?page=client-preview-invoice ↗</a>
+          Try the prototype: <a href="https://bt-invoice.vercel.app/#client-preview-modal" target="_blank" rel="noopener">bt-invoice.vercel.app ↗</a>
+        </p>
+      </section>
+
+      <section id="shipped" class="study-section">
+        <h2>What shipped, and where it stopped</h2>
+        <ul class="study-list">
+          <li>
+            <strong>Hide cost codes on the client invoice.</strong>
+            Shipped in October. Builders can take internal codes off
+            the client's copy of a standard invoice.
+          </li>
+          <li>
+            <strong>Approved changes on progress invoices.</strong>
+            The continuation sheet now shows the original scheduled
+            value, approved changes and the revised scheduled value
+            side by side, with each change order nested under the
+            cost code it changes instead of in a separate block at the
+            bottom. Header tooltips explain each column. This is the
+            AIA vocabulary upmarket builders already use.
+          </li>
+        </ul>
+        <div class="study-image-pair">
+          <figure class="study-image proto-shot">
+            <img src="./images/shipped-progress-before.jpg" alt="Progress invoice continuation sheet before: change orders listed in their own group at the bottom" loading="lazy" />
+            <figcaption>Before: change orders sit in their own block at the bottom.</figcaption>
+          </figure>
+          <figure class="study-image proto-shot">
+            <img src="./images/shipped-progress-after.jpg" alt="Progress invoice continuation sheet after: Scheduled value, Approved changes and Revised scheduled value columns, with the change order nested under its cost code" loading="lazy" />
+            <figcaption>After: approved changes and revised value per line.</figcaption>
+          </figure>
+        </div>
+        <p>
+          In November the team moved to the budget assistant. The
+          customize rail and the open-book price breakdown were in
+          development. Group by estimate, group by cost source, vendor
+          names and dates on lines, and choosing who the invoice is
+          billed to were still in design. Each one is on the board
+          with its prototype and builder evidence, so whoever picks
+          it up starts from a decided design, not a blank page.
+        </p>
+      </section>
+
+      <section id="rollup" class="study-section">
+        <h2>Roll up and roll down: the other half</h2>
+        <p>
+          While we worked on what the client sees, another team took
+          on the structure underneath it. A cross-team group was
+          trying to land one hierarchy that carries from the estimate
+          through the budget, bills and invoices: cost category, cost
+          code, an optional sub code, then line item.
+        </p>
+        <p>
+          On standard invoices that became a tree. Categories roll up
+          cost codes, cost codes roll up line items, with totals at
+          each level. For the client, the old all-or-nothing "Hide
+          line items" became three nested choices: categories, cost
+          codes and line items, applied to the preview, the PDF and
+          the shared link.
+        </p>
+        <p>
+          That matters because hiding was the only control builders
+          had, and many used it. 29% of builders who send line-item
+          invoices hide the lines on every one (2,941 of 10,140), and
+          hidden invoices get opened by clients less often, 34.1%
+          against 42.9%. A middle setting gives them something
+          between everything and nothing.
+        </p>
+        <h3 class="study-subhead">My part: what happens to invoices already sent</h3>
+        <p>
+          Sent invoices render live, so changing how settings work
+          changes what a client sees on a link they already have. The
+          options were to map old settings onto the new ones, or keep
+          a second, frozen renderer for old invoices. I pushed for
+          mapping, with no second rendering path to maintain, the
+          closest match for every old combination, and one guardrail:
+          a sent invoice never gains rows the client didn't see
+          before. Then I sized what a bad mapping would touch: about
+          650,000 standard invoices sent in the past year showed line
+          items to the client, from roughly 8,000 builders.
+        </p>
+        <p>
+          In December leadership kept the flattened structure in early
+          access for estimates and invoices over usability concerns.
+          The gaps I flagged for next quarter: rolled-up rows don't
+          carry the estimate's titles and descriptions, groups sort
+          alphabetically instead of in estimate order, and grouping
+          only shows when viewing, not while editing. The first two
+          are the same thing builders asked for in group by estimate,
+          so the two tracks meet there.
         </p>
       </section>
 
@@ -347,5 +503,73 @@
       <p>Designed by Amy Li · Buildertrend</p>
       <p><a href="../../">← Back to all work</a></p>
     </footer>
+    <div class="zoom-viewer" id="zoom-viewer" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+      <div class="zoom-stage"><img alt="" /></div>
+      <div class="zoom-bar">
+        <button type="button" data-z="out" aria-label="Zoom out">&minus;</button>
+        <button type="button" data-z="fit">Fit</button>
+        <button type="button" data-z="in" aria-label="Zoom in">+</button>
+        <button type="button" data-z="close" aria-label="Close">Close</button>
+      </div>
+    </div>
+    <style>
+      .study-image img { cursor: zoom-in; }
+      .proto-shot img { border: 1px solid var(--border); border-radius: 10px; }
+      .zoom-viewer { position: fixed; inset: 0; z-index: 1000; background: #14171c; }
+      .zoom-viewer[hidden] { display: none; }
+      .zoom-stage { position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: none; }
+      .zoom-stage.dragging { cursor: grabbing; }
+      .zoom-stage img { position: absolute; top: 0; left: 0; transform-origin: 0 0; max-width: none; user-select: none; -webkit-user-drag: none; border: 0; border-radius: 0; }
+      .zoom-bar { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; background: #fff; border-radius: 999px; padding: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.3); }
+      .zoom-bar button { font: inherit; font-size: 14px; min-width: 40px; height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: #f2f3f5; color: #111; cursor: pointer; }
+      .zoom-bar button:hover { background: #e4e6ea; }
+    </style>
+    <script>
+      (function () {
+        var v = document.getElementById('zoom-viewer'), stage = v.querySelector('.zoom-stage'), img = stage.querySelector('img');
+        var s = 1, fit = 1, x = 0, y = 0, drag = null, pts = new Map(), pinch = null, moved = false;
+        function apply() { img.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')'; }
+        function doFit() {
+          var W = stage.clientWidth, H = stage.clientHeight - 70, w = img.naturalWidth, h = img.naturalHeight;
+          fit = Math.min(W / w, H / h, 1); s = fit; x = (W - w * s) / 2; y = (H - h * s) / 2 + 10; apply();
+        }
+        function zoomAt(f, cx, cy) {
+          var n = Math.min(Math.max(s * f, fit), Math.max(fit * 8, 1.5));
+          x = cx - (cx - x) * (n / s); y = cy - (cy - y) * (n / s); s = n; apply();
+        }
+        function open(src, alt) { img.onload = doFit; img.src = src; img.alt = alt || ''; v.hidden = false; document.body.style.overflow = 'hidden'; v.querySelector('[data-z=close]').focus(); }
+        function close() { v.hidden = true; document.body.style.overflow = ''; img.removeAttribute('src'); }
+        document.querySelectorAll('.study-image img').forEach(function (el) {
+          el.addEventListener('click', function () { open(el.currentSrc || el.src, el.alt); });
+        });
+        v.querySelector('.zoom-bar').addEventListener('click', function (e) {
+          var b = e.target.closest('button'); if (!b) return;
+          var cx = stage.clientWidth / 2, cy = stage.clientHeight / 2, z = b.dataset.z;
+          if (z === 'in') zoomAt(1.5, cx, cy); else if (z === 'out') zoomAt(1 / 1.5, cx, cy); else if (z === 'fit') doFit(); else close();
+        });
+        stage.addEventListener('wheel', function (e) { e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY); }, { passive: false });
+        stage.addEventListener('pointerdown', function (e) {
+          stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = false;
+          if (pts.size === 2) { var a = Array.from(pts.values()); pinch = { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) }; drag = null; }
+          else { drag = { x: e.clientX - x, y: e.clientY - y }; stage.classList.add('dragging'); }
+        });
+        stage.addEventListener('pointermove', function (e) {
+          if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (pinch && pts.size === 2) { var a = Array.from(pts.values()), d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); zoomAt(d / pinch.d, (a[0].x + a[1].x) / 2, (a[0].y + a[1].y) / 2); pinch.d = d; moved = true; }
+          else if (drag) { var nx = e.clientX - drag.x, ny = e.clientY - drag.y; if (Math.abs(nx - x) + Math.abs(ny - y) > 2) moved = true; x = nx; y = ny; apply(); }
+        });
+        function up(e) {
+          pts.delete(e.pointerId); stage.classList.remove('dragging');
+          if (pts.size < 2) pinch = null;
+          if (!pts.size) { if (!moved && drag && e.type === 'pointerup') { var r = img.getBoundingClientRect(), hit = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; if (!hit) close(); else zoomAt(s > fit * 1.01 ? fit / s : Math.max(2.5, 1 / s), e.clientX, e.clientY); } drag = null; }
+        }
+        stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+        document.addEventListener('keydown', function (e) {
+          if (v.hidden) return;
+          if (e.key === 'Escape') close(); else if (e.key === '+' || e.key === '=') zoomAt(1.5, stage.clientWidth / 2, stage.clientHeight / 2); else if (e.key === '-') zoomAt(1 / 1.5, stage.clientWidth / 2, stage.clientHeight / 2); else if (e.key === '0') doFit();
+        });
+        window.addEventListener('resize', function () { if (!v.hidden) doFit(); });
+      })();
+        </script>
   </body>
 </html>

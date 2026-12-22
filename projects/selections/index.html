@@ -20,6 +20,7 @@
         <a href="#client">Part 2</a>
         <a href="#handoff">What's shipping</a>
         <a href="#next">What's next</a>
+        <a href="#since">Since then</a>
         <a href="#reflection">Reflection</a>
       </div>
     </nav>
@@ -53,7 +54,7 @@
           </div>
           <div>
             <dt>Status</dt>
-            <dd>Discovery complete · Slice 2 (selection invoicing wizard) in build · Q2 discovery on the client financial experience</dd>
+            <dd>Selection invoicing wizard shipped · Underage and grouped-option billing built · Client experience handed to Paper Crane</dd>
           </div>
         </dl>
       </header>
@@ -828,6 +829,56 @@
         </ul>
       </section>
 
+      <section id="since" class="study-section">
+        <h2>Since then</h2>
+        <ul class="study-list">
+          <li>
+            <strong>The selection invoicing wizard shipped.</strong>
+            By late August it was on for every new account and about
+            19,000 builders. When selections come in over the
+            allowance, the builder bills the selections and the
+            original allowance comes off as a credit line, instead of
+            billing the allowance and patching the difference.
+          </li>
+          <li>
+            <strong>Underages were the harder case.</strong> When
+            selections come in under the allowance, the old behavior
+            pulled the whole allowance onto the invoice. The fix,
+            billing only the selections and netting anything already
+            invoiced, was built in August and is waiting on its
+            release. I learned to say "built" and "released" as two
+            different things after hearing this one described as
+            solved before builders could use it.
+          </li>
+          <li>
+            <strong>Approved options in groups became billable.</strong>
+            In November builders could invoice approved options from
+            their selection groups on both standard and progress
+            invoices, which closed a gap where chosen options never
+            showed up to bill.
+          </li>
+        </ul>
+        <h3 class="study-subhead">What clients need, heard in October</h3>
+        <p>
+          The client side went to the Paper Crane team, who ran nine
+          prototype calls in October with builders and one
+          homeowner. Three findings line up with what we'd heard on
+          invoices:
+        </p>
+        <ul class="study-list">
+          <li><strong>Grouping depends on who's looking.</strong> Clients think by room. Purchasers think by category or cost code. Everyone wanted to switch between them.</li>
+          <li><strong>Builders want control over price detail.</strong> Several wanted to hide markup or line items. One wanted a single flat fee at the bottom, because markup on each selection makes clients think the allowance is bigger than it is.</li>
+          <li><strong>Overages after contract need a paper trail.</strong> A signature, a change order and payment before anything gets ordered.</li>
+        </ul>
+        <p>
+          The second point is the same "show markup once at the
+          bottom" request that drove the open-book price breakdown in
+          <a href="../invoice-presentation/">Invoice Presentation</a>.
+          It showed up on two different surfaces from two different
+          sets of builders.
+        </p>
+      </section>
+
       <section id="reflection" class="study-section">
         <h2>Reflection</h2>
         <p>
@@ -885,5 +936,73 @@
       <p>Designed by Amy Li · Buildertrend</p>
       <p><a href="../../">← Back to all work</a></p>
     </footer>
+    <div class="zoom-viewer" id="zoom-viewer" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+      <div class="zoom-stage"><img alt="" /></div>
+      <div class="zoom-bar">
+        <button type="button" data-z="out" aria-label="Zoom out">&minus;</button>
+        <button type="button" data-z="fit">Fit</button>
+        <button type="button" data-z="in" aria-label="Zoom in">+</button>
+        <button type="button" data-z="close" aria-label="Close">Close</button>
+      </div>
+    </div>
+    <style>
+      .study-image img { cursor: zoom-in; }
+      .proto-shot img { border: 1px solid var(--border); border-radius: 10px; }
+      .zoom-viewer { position: fixed; inset: 0; z-index: 1000; background: #14171c; }
+      .zoom-viewer[hidden] { display: none; }
+      .zoom-stage { position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: none; }
+      .zoom-stage.dragging { cursor: grabbing; }
+      .zoom-stage img { position: absolute; top: 0; left: 0; transform-origin: 0 0; max-width: none; user-select: none; -webkit-user-drag: none; border: 0; border-radius: 0; }
+      .zoom-bar { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; background: #fff; border-radius: 999px; padding: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.3); }
+      .zoom-bar button { font: inherit; font-size: 14px; min-width: 40px; height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: #f2f3f5; color: #111; cursor: pointer; }
+      .zoom-bar button:hover { background: #e4e6ea; }
+    </style>
+    <script>
+      (function () {
+        var v = document.getElementById('zoom-viewer'), stage = v.querySelector('.zoom-stage'), img = stage.querySelector('img');
+        var s = 1, fit = 1, x = 0, y = 0, drag = null, pts = new Map(), pinch = null, moved = false;
+        function apply() { img.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')'; }
+        function doFit() {
+          var W = stage.clientWidth, H = stage.clientHeight - 70, w = img.naturalWidth, h = img.naturalHeight;
+          fit = Math.min(W / w, H / h, 1); s = fit; x = (W - w * s) / 2; y = (H - h * s) / 2 + 10; apply();
+        }
+        function zoomAt(f, cx, cy) {
+          var n = Math.min(Math.max(s * f, fit), Math.max(fit * 8, 1.5));
+          x = cx - (cx - x) * (n / s); y = cy - (cy - y) * (n / s); s = n; apply();
+        }
+        function open(src, alt) { img.onload = doFit; img.src = src; img.alt = alt || ''; v.hidden = false; document.body.style.overflow = 'hidden'; v.querySelector('[data-z=close]').focus(); }
+        function close() { v.hidden = true; document.body.style.overflow = ''; img.removeAttribute('src'); }
+        document.querySelectorAll('.study-image img').forEach(function (el) {
+          el.addEventListener('click', function () { open(el.currentSrc || el.src, el.alt); });
+        });
+        v.querySelector('.zoom-bar').addEventListener('click', function (e) {
+          var b = e.target.closest('button'); if (!b) return;
+          var cx = stage.clientWidth / 2, cy = stage.clientHeight / 2, z = b.dataset.z;
+          if (z === 'in') zoomAt(1.5, cx, cy); else if (z === 'out') zoomAt(1 / 1.5, cx, cy); else if (z === 'fit') doFit(); else close();
+        });
+        stage.addEventListener('wheel', function (e) { e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY); }, { passive: false });
+        stage.addEventListener('pointerdown', function (e) {
+          stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = false;
+          if (pts.size === 2) { var a = Array.from(pts.values()); pinch = { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) }; drag = null; }
+          else { drag = { x: e.clientX - x, y: e.clientY - y }; stage.classList.add('dragging'); }
+        });
+        stage.addEventListener('pointermove', function (e) {
+          if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (pinch && pts.size === 2) { var a = Array.from(pts.values()), d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); zoomAt(d / pinch.d, (a[0].x + a[1].x) / 2, (a[0].y + a[1].y) / 2); pinch.d = d; moved = true; }
+          else if (drag) { var nx = e.clientX - drag.x, ny = e.clientY - drag.y; if (Math.abs(nx - x) + Math.abs(ny - y) > 2) moved = true; x = nx; y = ny; apply(); }
+        });
+        function up(e) {
+          pts.delete(e.pointerId); stage.classList.remove('dragging');
+          if (pts.size < 2) pinch = null;
+          if (!pts.size) { if (!moved && drag && e.type === 'pointerup') { var r = img.getBoundingClientRect(), hit = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; if (!hit) close(); else zoomAt(s > fit * 1.01 ? fit / s : Math.max(2.5, 1 / s), e.clientX, e.clientY); } drag = null; }
+        }
+        stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+        document.addEventListener('keydown', function (e) {
+          if (v.hidden) return;
+          if (e.key === 'Escape') close(); else if (e.key === '+' || e.key === '=') zoomAt(1.5, stage.clientWidth / 2, stage.clientHeight / 2); else if (e.key === '-') zoomAt(1 / 1.5, stage.clientWidth / 2, stage.clientHeight / 2); else if (e.key === '0') doFit();
+        });
+        window.addEventListener('resize', function () { if (!v.hidden) doFit(); });
+      })();
+        </script>
   </body>
 </html>
